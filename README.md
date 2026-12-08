@@ -1,4 +1,3 @@
-# jaspreetsingh.github.io
 # Jaspreet Singh — Portfolio
 
 Live site: https://github.io
