@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Jaspreet Singh — Software, AI/ML &amp; SQL Systems Portfolio</title>
+
+  <!-- Google Fonts: Space Grotesk (display), Inter (body), JetBrains Mono (technical) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            matte: '#050608',
+            obsidian: '#0B0D12',
+            panel: '#11151E',
+            olivegold: '#E5B84B',
+            olivebright: '#F4CD68',
+            warmcream: '#F5EFE6',
+            techcyan: '#38BDF8',
+            techemerald: '#10B981',
+            royalpurple: '#47246B',
+            blazerred: '#7A1C24',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-matte: #050608;
+      --bg-obsidian: #0B0D12;
+      --bg-panel: #11151E;
+      --gold: #E5B84B;
+      --gold-bright: #F4CD68;
+      --cream: #F5EFE6;
+      --cyan: #38BDF8;
+      --emerald: #10B981;
+      --purple: #47246B;
+      --maroon: #7A1C24;
+      --glass-bg: rgba(17, 21, 30, 0.78);
+      --glass-border: rgba(245, 239, 230, 0.11);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-matte);
+      color: #F3F4F6;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .precision-grid {
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(122, 28, 36, 0.11) 0%, transparent 46%),
+        radial-gradient(circle at 80% 80%, rgba(71, 36, 107, 0.16) 0%, transparent 48%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .glass-olive {
+      background: linear-gradient(145deg, rgba(31, 18, 42, 0.78), rgba(11, 13, 18, 0.92));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(229, 184, 75, 0.28);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.58), 0 0 28px rgba(71, 36, 107, 0.18);
+    }
+
+    .slide-scroll::-webkit-scrollbar { width: 5px; }
+    .slide-scroll::-webkit-scrollbar-track { background: rgba(11, 13, 18, 0.4); }
+    .slide-scroll::-webkit-scrollbar-thumb { background: rgba(229, 184, 75, 0.35); border-radius: 999px; }
+
+    /* 8-Chapter Vertical Video-Reel Track */
+    #reel-viewport {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    #slides-track {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.82s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .reel-slide {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4.75rem 1.25rem 3.25rem 1.25rem;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 1024px) {
+      .reel-slide {
+        padding: 5rem 4.5rem 2.75rem 4.5rem;
+      }
+      .slide-content-left { padding-right: 17.5rem; }
+      .slide-content-right { padding-left: 17.5rem; }
+    }
+
+    /* Animated Toon Guide Overlay (Glides Right <-> Left) */
+    #guide-layer {
+      position: fixed;
+      bottom: 1.5rem;
+      z-index: 35;
+      pointer-events: none;
+      transition: left 0.88s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, transform 0.5s ease;
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      #guide-layer { display: flex; flex-direction: column; align-items: center; }
+    }
+
+    #guide-layer.pos-right { left: calc(100vw - 16.5rem); }
+    #guide-layer.pos-left { left: 1.75rem; }
+    #guide-layer.hidden-guide { opacity: 0; pointer-events: none; transform: translateY(20px); }
+
+    @keyframes floatToon {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(0.7deg); }
+    }
+    .toon-float {
+      animation: floatToon 3.8s ease-in-out infinite;
+      filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.72));
+    }
+
+    .toon-tilt-left { transform: rotate(-5deg) scale(1.03); transition: transform 0.45s ease; }
+    .toon-tilt-right { transform: rotate(5deg) scale(1.03); transition: transform 0.45s ease; }
+
+    /* Orbit-to-Unfold 3D Skill Orbs */
+    #skills-arena {
+      position: relative;
+      width: 100%;
+      height: 410px;
+      overflow: hidden;
+      border-radius: 1.25rem;
+      background: radial-gradient(circle at center, rgba(71, 36, 107, 0.22) 0%, rgba(11, 13, 18, 0.92) 72%);
+      border: 1px solid rgba(229, 184, 75, 0.22);
+    }
+
+    @media (max-width: 640px) {
+      #skills-arena { height: 360px; }
+    }
+
+    .skill-orb {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border-radius: 9999px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transform: translate(-50%, -50%);
+      transition: box-shadow 0.25s ease, border-color 0.25s ease, opacity 0.3s ease;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.22), rgba(20, 24, 38, 0.94) 68%);
+      border: 1.5px solid rgba(229, 184, 75, 0.45);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65), inset 0 2px 6px rgba(255, 255, 255, 0.18);
+      z-index: 4;
+    }
+
+    .skill-orb:hover, .skill-orb.active-orb {
+      z-index: 12;
+      border-color: #F4CD68;
+      box-shadow: 0 0 22px rgba(229, 184, 75, 0.65), inset 0 2px 8px rgba(255, 255, 255, 0.3);
+    }
+
+    .skill-orb.dimmed { opacity: 0.18; }
+
+    /* Exact A4 Resume Preview Sheet Styling (Matches Resume_Jaspreet_Singh_3.pdf) */
+    .a4-sheet {
+      width: 595.32pt;
+      height: 841.92pt;
+      background: #ffffff;
+      color: #000000;
+      font-family: "Times New Roman", Times, serif;
+      position: relative;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+      flex-shrink: 0;
+      transform-origin: top center;
+    }
+
+    .a4-sec-title {
+      font-size: 10.6pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      color: #000000;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .a4-rule {
+      width: 526.3pt;
+      height: 0.72pt;
+      background: #000000;
+      margin-top: 2pt;
+      margin-bottom: 4.5pt;
+    }
+
+    .a4-p {
+      font-size: 9.5pt;
+      line-height: 11.5pt;
+      margin: 0;
+      color: #000000;
+    }
+
+    .a4-li {
+      font-size: 9.5pt;
+      line-height: 11.5pt;
+      margin: 0 0 1.4pt 0;
+      padding-left: 11.5pt;
+      text-indent: -7.9pt;
+      color: #000000;
+    }
+
+    /* Print Styles: Print ONLY the 2 exact A4 Resume Sheets */
+    @media print {
+      @page { size: A4; margin: 0; }
+      body * { visibility: hidden !important; }
+      #resume-print-root, #resume-print-root * { visibility: visible !important; }
+      #resume-print-root {
+        position: fixed !important;
+        inset: 0 !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+      .a4-sheet {
+        box-shadow: none !important;
+        margin: 0 !important;
+        transform: none !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .a4-sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="precision-grid">
+
+  <!-- TOP NAVIGATION HUD -->
+  <header class="fixed top-0 left-0 right-0 z-40 h-14 px-3 sm:px-6 flex items-center justify-between bg-matte/85 backdrop-blur-xl border-b border-white/10">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <button onclick="goToSlide(0)" class="flex items-center gap-2 text-left group">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-royalpurple to-blazerred border border-olivegold/50 flex items-center justify-center font-display font-bold text-xs text-warmcream shadow-md">JS</span>
+        <div class="leading-tight hidden sm:block">
+          <div class="font-display font-bold text-sm text-warmcream group-hover:text-olivegold transition">Jaspreet Singh</div>
+          <div class="text-[10px] font-mono text-gray-400" id="hud-chapter-label">01 / 08 · INTRO</div>
+        </div>
+      </button>
+    </div>
+
+    <!-- Center Auto-Play Progress Bar -->
+    <div class="hidden md:flex items-center gap-2 flex-1 max-w-xs mx-4">
+      <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+        <div id="reel-progress-bar" class="h-full bg-gradient-to-r from-olivegold via-olivebright to-techcyan transition-all duration-500" style="width: 12.5%;"></div>
+      </div>
+      <span id="hud-slide-num" class="text-[11px] font-mono text-olivegold shrink-0">1/8</span>
+    </div>
+
+    <!-- Right Controls -->
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <button onclick="openCmdPalette()" title="Quick Jump (Ctrl+K)" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-mono text-gray-300 flex items-center gap-1.5 transition">
+        <span>⌘K</span>
+      </button>
+
+      <button id="autoplay-btn" onclick="toggleAutoPlay()" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-mono text-gray-200 flex items-center gap-1 transition">
+        <span id="autoplay-dot" class="w-2 h-2 rounded-full bg-gray-400"></span>
+        <span class="hidden sm:inline">Reel</span>
+      </button>
+
+      <button id="guide-toggle-btn" onclick="toggleGuide()" class="hidden lg:flex px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-mono text-gray-200 items-center gap-1 transition">
+        <span>Guide: On</span>
+      </button>
+
+      <button onclick="handleResumeAction(true)" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-olivegold to-olivebright text-matte font-semibold text-xs hover:brightness-110 transition shadow-md flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+        <span>Resume PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- RIGHT-EDGE VERTICAL CHAPTER DOTS -->
+  <nav id="chapter-dots" aria-label="Chapter Navigation" class="fixed right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-2.5"></nav>
+
+  <!-- ANIMATED TOON GUIDE OVERLAY (EXACT ROYAL-PURPLE TURBAN & MAROON BLAZER) -->
+  <aside id="guide-layer" class="pos-right">
+    <div id="guide-bubble" class="mb-2 max-w-[235px] px-3.5 py-2.5 rounded-2xl rounded-br-sm glass-olive text-xs text-warmcream leading-snug shadow-xl">
+      Sat Sri Akal! Swipe or scroll down to explore Jaspreet's AI/ML &amp; Software Engineering reel.
+    </div>
+    <div id="toon-wrapper" class="toon-float">
+      <!-- Custom Watermark-Free Vector Illustration Matching Uploaded Reference -->
+      <svg width="210" height="238" viewBox="0 0 240 272" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Jaspreet Animated Cartoon Guide">
+        <defs>
+          <linearGradient id="turbanMain" x1="40" y1="18" x2="195" y2="135" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#5B2D86"/>
+            <stop offset="55%" stop-color="#47246B"/>
+            <stop offset="100%" stop-color="#2D1447"/>
+          </linearGradient>
+          <linearGradient id="turbanFold" x1="115" y1="30" x2="205" y2="120" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#6B389B"/>
+            <stop offset="100%" stop-color="#351852"/>
+          </linearGradient>
+          <linearGradient id="skinTone" x1="120" y1="82" x2="120" y2="178" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFD4BD"/>
+            <stop offset="100%" stop-color="#F6BEA2"/>
+          </linearGradient>
+          <radialGradient id="cheekBlush" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FF7D7D" stop-opacity="0.58"/>
+            <stop offset="100%" stop-color="#FF7D7D" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="maroonBlazer" x1="45" y1="186" x2="195" y2="270" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#96232D"/>
+            <stop offset="55%" stop-color="#7A1C24"/>
+            <stop offset="100%" stop-color="#531016"/>
+          </linearGradient>
+          <linearGradient id="turtleneck" x1="120" y1="168" x2="120" y2="270" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F8F5F0"/>
+            <stop offset="100%" stop-color="#DFDBD4"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Maroon Blazer Shoulders & Body -->
+        <path d="M26 270 C30 222, 48 198, 82 188 L158 188 C192 198, 210 222, 214 270 Z" fill="url(#maroonBlazer)" stroke="#29080B" stroke-width="2.4"/>
+        <!-- White Folded Turtleneck -->
+        <path d="M84 182 C84 170, 92 164, 120 164 C148 164, 156 170, 156 182 L166 270 L74 270 Z" fill="url(#turtleneck)" stroke="#2B2725" stroke-width="2"/>
+        <!-- Turtleneck Fold Creases -->
+        <path d="M86 183 C102 192, 138 192, 154 183" stroke="#BEB7AE" stroke-width="2" fill="none"/>
+        <path d="M90 198 C108 205, 132 205, 150 198" stroke="#CFC8BF" stroke-width="1.6" fill="none"/>
+        <!-- Blazer Lapels -->
+        <path d="M82 188 L64 214 L78 220 L70 270 L84 270 L90 190 Z" fill="#8C2029" stroke="#29080B" stroke-width="2"/>
+        <path d="M158 188 L176 214 L162 220 L170 270 L156 270 L150 190 Z" fill="#8C2029" stroke="#29080B" stroke-width="2"/>
+
+        <!-- Face Base -->
+        <path d="M68 118 C68 88, 90 74, 120 74 C150 74, 172 88, 172 118 C172 152, 150 180, 120 180 C90 180, 68 152, 68 118 Z" fill="url(#skinTone)" stroke="#2A1B16" stroke-width="2"/>
+
+        <!-- Rosy Cheeks -->
+        <ellipse cx="86" cy="133" rx="16" ry="10" fill="url(#cheekBlush)"/>
+        <ellipse cx="154" cy="133" rx="16" ry="10" fill="url(#cheekBlush)"/>
+
+        <!-- Happy Closed Smiling Eyes & Brows -->
+        <path d="M80 116 C88 111, 100 111, 108 115" stroke="#1E1412" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        <path d="M132 115 C140 111, 152 111, 160 116" stroke="#1E1412" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        <path d="M82 123 C90 119, 100 119, 107 123" stroke="#1E1412" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+        <path d="M133 123 C140 119, 150 119, 158 123" stroke="#1E1412" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+        <!-- Subtle Nose -->
+        <path d="M120 128 L122 137 L118 139" stroke="#D1957A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+        <!-- Full Groomed Black Beard -->
+        <path d="M67 136 C68 164, 92 188, 120 188 C148 188, 172 164, 173 136 C164 146, 154 152, 140 154 C132 155, 126 151, 120 151 C114 151, 108 155, 100 154 C86 152, 76 146, 67 136 Z" fill="#111014" stroke="#08080A" stroke-width="1.8"/>
+        <!-- Curled Handlebar Mustache -->
+        <path d="M120 144 C112 138, 98 140, 88 147 C83 150, 79 147, 81 143 C77 148, 82 154, 91 153 C103 152, 113 149, 120 149 C127 149, 137 152, 149 153 C158 154, 163 148, 159 143 C161 147, 157 150, 152 147 C142 140, 128 138, 120 144 Z" fill="#0B0A0D"/>
+
+        <!-- Crimson Red Under-Turban Peak -->
+        <path d="M107 82 L120 67 L133 82 C125 80, 115 80, 107 82 Z" fill="#C81D25" stroke="#2A090B" stroke-width="1.4"/>
+
+        <!-- Royal Purple Pleated Punjabi Turban -->
+        <path d="M67 134 C44 114, 42 74, 62 48 C82 22, 124 14, 154 22 C188 31, 206 66, 198 102 C194 118, 184 128, 173 135 C168 112, 148 92, 120 71 C95 94, 76 112, 67 134 Z" fill="url(#turbanMain)" stroke="#1C0A2E" stroke-width="2.3"/>
+        <!-- Right Pleated Layered Folds -->
+        <path d="M118 46 C145 40, 180 56, 196 84" stroke="#240D3B" stroke-width="2.1" fill="none"/>
+        <path d="M114 55 C144 50, 178 68, 195 96" stroke="#240D3B" stroke-width="2.1" fill="none"/>
+        <path d="M112 63 C142 60, 174 80, 191 108" stroke="#240D3B" stroke-width="2.1" fill="none"/>
+        <path d="M116 70 C142 72, 168 92, 185 118" stroke="#240D3B" stroke-width="2.1" fill="none"/>
+        <path d="M124 76 C146 82, 166 102, 179 126" stroke="#240D3B" stroke-width="2.1" fill="none"/>
+        <!-- Left Diagonal Turban Sweeps -->
+        <path d="M138 22 C112 42, 86 74, 65 114" stroke="#240D3B" stroke-width="2.3" fill="none"/>
+        <path d="M126 23 C98 44, 72 74, 57 104" stroke="#240D3B" stroke-width="1.8" fill="none"/>
+        <path d="M104 28 C80 46, 62 68, 52 92" stroke="#240D3B" stroke-width="1.6" fill="none"/>
+      </svg>
+    </div>
+  </aside>
+
+  <!-- 8-CHAPTER VERTICAL REEL VIEWPORT -->
+  <main id="reel-viewport">
+    <div id="slides-track">
+
+      <!-- ===================================================================
+           SLIDE 1: HERO & CREDIBILITY OVERVIEW
+           =================================================================== -->
+      <section class="reel-slide slide-scroll" data-slide="0">
+        <div class="w-full max-w-5xl mx-auto slide-content-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-royalpurple/40 border border-olivegold/40 text-olivebright text-xs font-mono mb-4">
+            <span class="w-2 h-2 rounded-full bg-techemerald animate-pulse"></span>
+            <span>Open to Software, AI/ML &amp; Data Systems Roles</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-warmcream leading-[1.08]">
+            Jaspreet Singh
+          </h1>
+          <p class="mt-2.5 text-lg sm:text-xl font-display font-medium text-olivegold">
+            Software Engineer · AI &amp; ML Engineer · SQL &amp; Data Systems
+          </p>
+          <p class="mt-1 text-sm text-gray-300">
+            CSE Assistant Professor &amp; Published LLM Researcher bridging academic rigour with real-time deep learning, computer vision, and full-stack Python/SQL engineering.
+          </p>
+
+          <!-- Academic Record Context -->
+          <div class="mt-4 p-3.5 rounded-xl glass-olive flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-mono uppercase tracking-wider text-olivegold">Academic Record</div>
+              <div class="text-sm font-semibold text-warmcream">
+                B.Tech CSE (2022–2026) · 9.5 CGPA · Sardar Beant Singh State University, Gurdaspur
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-techemerald/15 border border-techemerald/30 text-techemerald text-xs font-mono self-start sm:self-center">Verified 9.5 CGPA</span>
+          </div>
+
+          <!-- Location & Work Flexibility -->
+          <div class="mt-3 flex items-start gap-2 text-xs sm:text-sm text-gray-300">
+            <svg class="w-4 h-4 text-olivegold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span><strong class="text-warmcream">Mukerian, Punjab</strong> · Open to On-site / Hybrid (Delhi NCR, Noida, Mohali, Chandigarh, Bengaluru) &amp; Remote</span>
+          </div>
+
+          <!-- Credible Trust Strip -->
+          <div class="mt-4 flex flex-wrap gap-2 text-xs font-mono">
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-gray-200">IIT Ropar Certified</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-gray-200">Ducat, Noida</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-gray-200">Pisoft Informatics</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-gray-200">Deloitte Simulation</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-olivebright">Green-RAG Co-Author (2026)</span>
+          </div>
+
+          <!-- Action Row: LinkedIn + GitHub Side-by-Side + Resume PDF -->
+          <div class="mt-6 flex flex-wrap items-center gap-2.5">
+            <a href="https://www.linkedin.com/in/jaspreet-singh-460aba36b/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#0A66C2] hover:bg-[#0958A8] text-white font-medium text-xs sm:text-sm flex items-center gap-2 transition shadow-lg">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://github.com/Jaspreet-Singh-jp" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-warmcream font-medium text-xs sm:text-sm flex items-center gap-2 transition">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+              <span>GitHub</span>
+            </a>
+            <button onclick="handleResumeAction(true)" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-olivegold to-olivebright text-matte font-semibold text-xs sm:text-sm hover:brightness-110 transition flex items-center gap-2 shadow-lg">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+              <span>Download Resume PDF</span>
+            </button>
+            <button onclick="goToSlide(1)" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 text-xs sm:text-sm transition">
+              Swipe Down ↓
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 2: ENGINEERING PROFILE & CORE PILLARS
+           =================================================================== -->
+      <section class="reel-slide slide-scroll" data-slide="1">
+        <div class="w-full max-w-5xl mx-auto slide-content-right">
+          <div class="text-xs font-mono uppercase tracking-widest text-olivegold mb-2">Chapter 02 · Engineering DNA</div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-warmcream">Bridging Academic Rigour with Applied Systems</h2>
+          <p class="mt-2 text-sm text-gray-300 max-w-2xl">
+            From teaching DBMS and Python to undergraduate engineers to shipping multithreaded YOLOv8 surveillance pipelines and optimizing LLM RAG inference latency.
+          </p>
+
+          <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-5 rounded-2xl glass-card">
+              <div class="w-10 h-10 rounded-xl bg-royalpurple/50 border border-olivegold/30 flex items-center justify-center text-olivegold font-mono font-bold mb-3">AI</div>
+              <h3 class="font-display font-semibold text-lg text-warmcream">Applied AI &amp; Computer Vision</h3>
+              <p class="mt-1.5 text-xs text-gray-300 leading-relaxed">
+                Real-time YOLOv8 &amp; OpenCV inference, multimodal NLP + facial sentiment fusion, XGBoost &amp; Scikit-learn forecasting pipelines, and energy-aware LLM RAG decoding.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl glass-card">
+              <div class="w-10 h-10 rounded-xl bg-techcyan/15 border border-techcyan/30 flex items-center justify-center text-techcyan font-mono font-bold mb-3">SQL</div>
+              <h3 class="font-display font-semibold text-lg text-warmcream">Software &amp; SQL Systems</h3>
+              <p class="mt-1.5 text-xs text-gray-300 leading-relaxed">
+                Relational schema design in MySQL &amp; SQLite, REST API integration, role-based backend workflows, automated billing &amp; QR generation, and responsive React.js UIs.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl glass-card">
+              <div class="w-10 h-10 rounded-xl bg-techemerald/15 border border-techemerald/30 flex items-center justify-center text-techemerald font-mono font-bold mb-3">EDU</div>
+              <h3 class="font-display font-semibold text-lg text-warmcream">CSE Faculty &amp; Mentorship</h3>
+              <p class="mt-1.5 text-xs text-gray-300 leading-relaxed">
+                Assistant Professor of CSE delivering Python, DBMS, Distributed DBMS, and Software Engineering lectures while auditing 7th-semester B.Tech capstone architectures.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 3: ORBIT-TO-UNFOLD 3D TECHNICAL SKILLS SPHERE
+           =================================================================== -->
+      <section class="reel-slide slide-scroll" data-slide="2">
+        <div class="w-full max-w-5xl mx-auto slide-content-left">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-3">
+            <div>
+              <div class="text-xs font-mono uppercase tracking-widest text-olivegold">Chapter 03 · Interactive Skill Matrix</div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-warmcream">Orbit-to-Unfold 3D Skills Sphere</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="replaySkillUnfold()" class="px-3 py-1.5 rounded-lg bg-olivegold/20 hover:bg-olivegold/30 border border-olivegold/40 text-olivebright text-xs font-mono transition">
+                ↻ Replay Orbit → Unfold
+              </button>
+              <button id="orbit-mode-btn" onclick="toggleOrbitalMode()" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 text-xs font-mono transition">
+                Orbital Mode
+              </button>
+            </div>
+          </div>
+
+          <!-- Category Filters -->
+          <div id="skill-filters" class="flex flex-wrap gap-1.5 mb-3 text-[11px] font-mono">
+            <button data-cat="All" class="skill-cat-btn px-2.5 py-1 rounded-md bg-olivegold text-matte font-semibold">All (33)</button>
+            <button data-cat="Languages" class="skill-cat-btn px-2.5 py-1 rounded-md bg-white/5 text-gray-300 hover:bg-white/10">Languages</button>
+            <button data-cat="AI & ML" class="skill-cat-btn px-2.5 py-1 rounded-md bg-white/5 text-gray-300 hover:bg-white/10">AI &amp; ML</button>
+            <button data-cat="Data" class="skill-cat-btn px-2.5 py-1 rounded-md bg-white/5 text-gray-300 hover:bg-white/10">Data Science</button>
+            <button data-cat="Backend & SQL" class="skill-cat-btn px-2.5 py-1 rounded-md bg-white/5 text-gray-300 hover:bg-white/10">Backend &amp; SQL</button>
+            <button data-cat="Methodologies" class="skill-cat-btn px-2.5 py-1 rounded-md bg-white/5 text-gray-300 hover:bg-white/10">ML Ops &amp; Tools</button>
+          </div>
+
+          <!-- Kinetic Arena -->
+          <div id="skills-arena">
+            <canvas id="skills-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+            <div id="skills-orb-layer" class="absolute inset-0"></div>
+          </div>
+
+          <!-- Active Skill Readout -->
+          <div id="skill-readout" class="mt-2.5 px-3.5 py-2 rounded-xl glass-card flex items-center justify-between text-xs">
+            <span class="text-gray-300">Hover or tap any circular skill orb to inspect neural links &amp; domain category.</span>
+            <span class="font-mono text-olivegold">33 Core Skills</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 4: AI, ML & COMPUTER VISION PROJECTS (WITH FAILURE MODES)
+           =================================================================== -->
+      <section class="reel-slide slide-scroll" data-slide="3">
+        <div class="w-full max-w-5xl mx-auto slide-content-right">
+          <div class="text-xs font-mono uppercase tracking-widest text-olivegold mb-1">Chapter 04 · Applied AI &amp; Vision Builds</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-warmcream mb-4">AI, ML &amp; Computer Vision Projects</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="ai-projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 5: SOFTWARE, FULL-STACK & SQL SYSTEMS (WITH FAILURE MODES)
+           =================================================================== -->
+      <section class="reel-slide slide-scroll" data-slide="4">
+        <div class="w-full max-w-5xl mx-auto slide-content-left">
+          <div class="text-xs font-mono uppercase tracking-widest text-olivegold mb-1">Chapter 05 · Software &amp; SQL Engineering</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-warmcream mb-4">Full-Stack, Regression &amp; SQL Systems</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="sql-projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 6: GREEN-RAG (2026) RESEARCH & INTERACTIVE PIPELINE SIMULATOR
+           =================================================================== -->
+      <section class="reel-slide slide-scroll" data-slide="5">
+        <div class="w-full max-w-5xl mx-auto slide-content-right">
+          <div class="text-xs font-mono uppercase tracking-widest text-techemerald mb-1">Chapter 06 · Research &amp; Publications (Co-Author, 2026)</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-warmcream leading-snug">
+            Energy-Aware Retrieval-Augmented Generation (Green-RAG)
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-gray-300">
+            Coupling Submodular Adaptive Chunking with Retrieval-Guided Early-Exit Decoding to cut LLM inference latency and energy draw while preserving retrieval accuracy.
+          </p>
+
+          <div class="mt-5 p-5 rounded-2xl glass-olive">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex gap-2">
+                <button id="rag-btn-std" onclick="setRagMode('standard')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-white/10 text-gray-200 border border-white/10">Standard RAG</button>
+                <button id="rag-btn-green" onclick="setRagMode('green')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-techemerald text-matte font-bold">Green-RAG (Ours)</button>
+              </div>
+              <span id="rag-status-badge" class="text-xs font-mono text-techemerald">Adaptive Early-Exit Active</span>
+            </div>
+
+            <!-- Pipeline Stages -->
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-center">
+              <div class="p-3 rounded-xl bg-matte/70 border border-white/10">
+                <div class="text-[10px] font-mono text-gray-400">STAGE 1</div>
+                <div class="text-xs font-semibold text-warmcream mt-1" id="rag-s1">Submodular Adaptive Chunking</div>
+              </div>
+              <div class="p-3 rounded-xl bg-matte/70 border border-white/10">
+                <div class="text-[10px] font-mono text-gray-400">STAGE 2</div>
+                <div class="text-xs font-semibold text-warmcream mt-1" id="rag-s2">High-Signal Top-K Retrieval</div>
+              </div>
+              <div class="p-3 rounded-xl bg-matte/70 border border-white/10">
+                <div class="text-[10px] font-mono text-gray-400">STAGE 3</div>
+                <div class="text-xs font-semibold text-warmcream mt-1" id="rag-s3">Retrieval-Guided Early Exit</div>
+              </div>
+              <div class="p-3 rounded-xl bg-matte/70 border border-techemerald/40">
+                <div class="text-[10px] font-mono text-techemerald">OUTPUT</div>
+                <div class="text-xs font-semibold text-warmcream mt-1" id="rag-s4">Low-Latency Grounded Answer</div>
+              </div>
+            </div>
+
+            <!-- Live Metric Bars -->
+            <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1">
+                  <span class="text-gray-300">Inference Latency</span>
+                  <span id="rag-lat-val" class="text-techemerald font-bold">-38% Faster</span>
+                </div>
+                <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                  <div id="rag-lat-bar" class="h-full bg-techemerald transition-all duration-500" style="width: 58%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1">
+                  <span class="text-gray-300">Energy Footprint</span>
+                  <span id="rag-eng-val" class="text-techemerald font-bold">-42% Lower</span>
+                </div>
+                <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                  <div id="rag-eng-bar" class="h-full bg-techcyan transition-all duration-500" style="width: 52%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1">
+                  <span class="text-gray-300">Retrieval Accuracy</span>
+                  <span id="rag-acc-val" class="text-olivebright font-bold">Maintained (96.4%)</span>
+                </div>
+                <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                  <div id="rag-acc-bar" class="h-full bg-olivegold transition-all duration-500" style="width: 96%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 7: EXPERIENCE, EDUCATION & CERTIFICATIONS (INCLUDES DELOITTE)
+           =================================================================== -->
+      <section class="reel-slide slide-scroll" data-slide="6">
+        <div class="w-full max-w-5xl mx-auto slide-content-left">
+          <div class="text-xs font-mono uppercase tracking-widest text-olivegold mb-1">Chapter 07 · Track Record</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-warmcream mb-4">Experience, Education &amp; Certifications</h2>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Experience & Education -->
+            <div class="space-y-3">
+              <div class="p-4 rounded-2xl glass-card">
+                <div class="flex justify-between items-start gap-2">
+                  <h3 class="font-display font-semibold text-sm sm:text-base text-warmcream">Assistant Professor – CSE</h3>
+                  <span class="text-[11px] font-mono text-olivegold shrink-0">Sep 2026 – Present</span>
+                </div>
+                <div class="text-xs text-gray-400">Modern Group of Colleges, Pandori, Mukerian</div>
+                <ul class="mt-2 space-y-1 text-xs text-gray-300 list-disc pl-4">
+                  <li>Teach Python, DBMS, Distributed DBMS, and Software Engineering lectures &amp; labs.</li>
+                  <li>Mentor and audit 7th-semester B.Tech CSE final-year capstone database &amp; code quality.</li>
+                </ul>
+              </div>
+
+              <div class="p-4 rounded-2xl glass-card">
+                <div class="flex justify-between items-start gap-2">
+                  <h3 class="font-display font-semibold text-sm sm:text-base text-warmcream">Programming &amp; Competitive Exam Trainer</h3>
+                  <span class="text-[11px] font-mono text-olivegold shrink-0">Mar 2022 – Jul 2022</span>
+                </div>
+                <div class="text-xs text-gray-400">Atal’s Academy, Mukerian</div>
+                <p class="mt-1.5 text-xs text-gray-300">Trained students in core programming languages and quantitative problem-solving for NDA &amp; Army exams.</p>
+              </div>
+
+              <div class="p-4 rounded-2xl glass-olive">
+                <div class="text-[11px] font-mono uppercase text-olivegold mb-1.5">Education</div>
+                <div class="space-y-1.5 text-xs">
+                  <div class="flex justify-between gap-2">
+                    <span class="text-warmcream font-semibold">B.Tech CSE · SBSSU, Gurdaspur</span>
+                    <span class="font-mono text-techemerald shrink-0">9.5 CGPA (2022–2026)</span>
+                  </div>
+                  <div class="flex justify-between gap-2 text-gray-300">
+                    <span>Class XII · Govt. Sen. Sec. School, Hardo Khundpur</span>
+                    <span class="font-mono shrink-0">94% (2021–2022)</span>
+                  </div>
+                  <div class="flex justify-between gap-2 text-gray-300">
+                    <span>Class X · LRCM School, Budhabarh</span>
+                    <span class="font-mono shrink-0">Grade A+ (2019–2020)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Certifications (Matches Resume_Jaspreet_Singh_3.pdf incl. Deloitte) -->
+            <div class="p-4 rounded-2xl glass-card flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] font-mono uppercase text-olivegold mb-2.5">Training, Certifications &amp; Recognition</div>
+                <ul class="space-y-2.5 text-xs text-gray-200">
+                  <li class="flex items-start gap-2">
+                    <span class="text-olivegold mt-0.5">✦</span>
+                    <span><strong>Data Science (AI &amp; ML) Training (Weekend Batch)</strong> — Ducat, Noida (Jan 2026 – Present)</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-olivegold mt-0.5">✦</span>
+                    <span><strong>Certified in Python, AI &amp; Machine Learning (Level-2 &amp; Level-3)</strong> — IIT Ropar</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-olivegold mt-0.5">✦</span>
+                    <span><strong>AI &amp; ML Internship Training Certification</strong> — Pisoft Informatics Pvt. Ltd., Mohali</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-olivegold mt-0.5">✦</span>
+                    <span><strong>Java Internship Training Certification</strong> — Pisoft Informatics Pvt. Ltd., Mohali</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-techemerald mt-0.5">✦</span>
+                    <span><strong>Data Analytics Job Simulation</strong> — Deloitte</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-techcyan mt-0.5">✦</span>
+                    <span><strong>Internship Selection:</strong> Awarded an official Internship Offer Letter by Pisoft Informatics Pvt. Ltd., Mohali.</span>
+                  </li>
+                </ul>
+              </div>
+              <button onclick="openResumePreviewModal()" class="mt-4 w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-olivegold/30 text-olivebright text-xs font-mono transition">
+                Inspect Exact 2-Page A4 Resume Preview →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 8: CONTACT TERMINAL & INTERACTIVE Q&A (NO PHONE NUMBER)
+           =================================================================== -->
+      <section class="reel-slide slide-scroll" data-slide="7">
+        <div class="w-full max-w-5xl mx-auto slide-content-right">
+          <div class="text-xs font-mono uppercase tracking-widest text-olivegold mb-1">Chapter 08 · Connect &amp; Hire</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-warmcream mb-4">Let’s Build Something High-Impact</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Direct Contact Channels (Email, LinkedIn, GitHub, Location ONLY) -->
+            <div class="p-5 rounded-2xl glass-olive flex flex-col justify-between space-y-4">
+              <div class="space-y-3">
+                <div class="p-3 rounded-xl bg-matte/70 border border-white/10 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-[10px] font-mono text-gray-400 uppercase">Email</div>
+                    <a href="mailto:jaspreetsinghjp178@gmail.com" class="text-xs sm:text-sm font-medium text-warmcream hover:text-olivegold truncate block">jaspreetsinghjp178@gmail.com</a>
+                  </div>
+                  <button onclick="copyText('jaspreetsinghjp178@gmail.com', 'Email copied!')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-mono text-gray-200 shrink-0">Copy</button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                  <a href="https://www.linkedin.com/in/jaspreet-singh-460aba36b/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-[#0A66C2]/25 hover:bg-[#0A66C2]/40 border border-[#0A66C2]/50 text-center transition">
+                    <div class="text-xs font-semibold text-white">LinkedIn Profile</div>
+                    <div class="text-[10px] font-mono text-blue-200 mt-0.5">Connect ↗</div>
+                  </a>
+                  <a href="https://github.com/Jaspreet-Singh-jp" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-center transition">
+                    <div class="text-xs font-semibold text-warmcream">GitHub Profile</div>
+                    <div class="text-[10px] font-mono text-gray-300 mt-0.5">View Code ↗</div>
+                  </a>
+                </div>
+
+                <div class="p-3 rounded-xl bg-matte/70 border border-white/10">
+                  <div class="text-[10px] font-mono text-olivegold uppercase">Location &amp; Work Flexibility</div>
+                  <div class="text-xs text-gray-200 mt-1 leading-relaxed">
+                    <strong>Mukerian, Punjab</strong> · Open to On-site / Hybrid (Delhi NCR, Noida, Mohali, Chandigarh, Bengaluru) &amp; Remote
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <button onclick="handleResumeAction(true)" class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-olivegold to-olivebright text-matte font-semibold text-xs hover:brightness-110 transition">
+                  Download Resume_Jaspreet_Singh.pdf
+                </button>
+                <button onclick="openResumePreviewModal()" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-warmcream font-mono text-xs transition">
+                  Preview A4
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Recruiter Q&A Terminal -->
+            <div class="p-5 rounded-2xl glass-card flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-mono text-olivegold mb-2">Ask Jaspreet’s Portfolio Guide</div>
+                <div class="flex flex-wrap gap-1.5 mb-3">
+                  <button onclick="askGuide('roles')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-[11px] text-gray-200">Target Roles?</button>
+                  <button onclick="askGuide('location')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-[11px] text-gray-200">Relocation?</button>
+                  <button onclick="askGuide('guardeye')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-[11px] text-gray-200">GuardEye Fix?</button>
+                  <button onclick="askGuide('contact')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-[11px] text-gray-200">How to Reach?</button>
+                </div>
+                <div id="qa-response" class="p-3.5 rounded-xl bg-matte/80 border border-white/10 text-xs text-gray-200 leading-relaxed min-h-[110px]">
+                  Tap any quick question above to get an instant recruiter summary about Jaspreet’s stack, relocation flexibility, or project architecture.
+                </div>
+              </div>
+              <div class="mt-3 text-[11px] font-mono text-gray-400 flex justify-between">
+                <span>Press ↑ / ↓ or Scroll to navigate</span>
+                <button onclick="goToSlide(0)" class="text-olivegold hover:underline">Back to Top ↑</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- PROJECT ARCHITECTURE DEEP-DIVE MODAL -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="w-full max-w-2xl rounded-2xl glass-olive p-5 sm:p-6 max-h-[88vh] overflow-y-auto slide-scroll">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="pm-cat" class="text-[11px] font-mono uppercase text-olivegold"></span>
+          <h3 id="pm-title" class="font-display text-xl sm:text-2xl font-bold text-warmcream mt-0.5"></h3>
+        </div>
+        <button onclick="closeProjectModal()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-gray-200 text-xs font-mono">✕</button>
+      </div>
+      <div id="pm-stack" class="mt-3 flex flex-wrap gap-1.5"></div>
+      <p id="pm-desc" class="mt-3 text-xs sm:text-sm text-gray-200 leading-relaxed"></p>
+      <div class="mt-4 p-3.5 rounded-xl bg-matte/80 border border-olivegold/25">
+        <div class="text-[11px] font-mono uppercase text-olivegold mb-1.5">Pipeline Architecture</div>
+        <div id="pm-arch" class="flex flex-wrap items-center gap-2 text-xs font-mono text-warmcream"></div>
+      </div>
+      <div class="mt-4 p-3.5 rounded-xl bg-blazerred/20 border border-blazerred/50">
+        <div class="text-[11px] font-mono uppercase text-red-300">What Broke → What Changed</div>
+        <p id="pm-fix" class="mt-1 text-xs text-gray-200 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXACT 2-PAGE A4 RESUME PREVIEW MODAL (1:1 REPLICA OF Resume_Jaspreet_Singh_3.pdf) -->
+  <div id="resume-modal" class="fixed inset-0 z-50 hidden flex-col bg-black/88 backdrop-blur-md">
+    <div class="no-print flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-obsidian border-b border-white/10">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold text-sm text-warmcream">Resume_Jaspreet_Singh.pdf</span>
+        <span class="text-[11px] font-mono text-olivegold px-2 py-0.5 rounded bg-olivegold/15 border border-olivegold/30">Exact 2-Page A4 Layout</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="downloadExactResumePDF()" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-olivegold to-olivebright text-matte font-semibold text-xs hover:brightness-110 transition">
+          Download Exact PDF (Resume_Jaspreet_Singh.pdf)
+        </button>
+        <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-warmcream text-xs font-mono transition">
+          Print / Save PDF
+        </button>
+        <button onclick="closeResumePreviewModal()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-gray-200 text-xs font-mono">✕</button>
+      </div>
+    </div>
+
+    <div id="resume-print-root" class="flex-1 overflow-y-auto p-4 sm:p-8 flex flex-col items-center gap-6 slide-scroll">
+      <!-- PAGE 1 OF 2 -->
+      <div class="a4-sheet" style="padding: 34pt 36pt 28pt 36pt;">
+        <div style="text-align:center; font-size:16pt; font-weight:700; line-height:1.15; letter-spacing:0.01em;">JASPREET SINGH</div>
+        <div style="text-align:center; font-size:10pt; margin-top:4pt; margin-bottom:10pt;">
+          jaspreetsinghjp178@gmail.com&nbsp;&nbsp;|&nbsp;&nbsp;<a href="https://www.linkedin.com/in/jaspreet-singh-460aba36b/" target="_blank" rel="noopener noreferrer" style="color:#0000FF; text-decoration:underline;">LinkedIn</a>&nbsp;&nbsp;|&nbsp;&nbsp;Mukerian, Punjab
+        </div>
+
+        <h4 class="a4-sec-title">PROFESSIONAL SUMMARY</h4>
+        <div class="a4-rule"></div>
+        <p class="a4-p" style="margin-bottom:11pt;">
+          Computer Science &amp; Engineering graduate (9.5 CGPA) and CSE Assistant Professor bridging academic rigour with applied Artificial Intelligence, Computer Vision, and backend data systems. Certified in Python, AI, and Machine Learning by IIT Ropar, and Ducat, Noida, with hands-on experience engineering real-time deep learning platforms, optimizing Retrieval-Augmented Generation (RAG) workflows for LLMs, and building full-stack Python and SQL applications.
+        </p>
+
+        <h4 class="a4-sec-title">TECHNICAL SKILLS</h4>
+        <div class="a4-rule"></div>
+        <div style="margin-bottom:9pt;">
+          <p class="a4-li"><strong>• Programming Languages:</strong> Python, Java (Proficient), C++, SQL, HTML, CSS</p>
+          <p class="a4-li"><strong>• AI &amp; Machine Learning Frameworks:</strong> PyTorch, TensorFlow, Scikit-learn, XGBoost, OpenCV, YOLOv8</p>
+          <p class="a4-li"><strong>• Data Science &amp; Analysis:</strong> Pandas, NumPy, Matplotlib, Seaborn, Plotly, Jupyter Notebook</p>
+          <p class="a4-li"><strong>• Backend &amp; Deployment:</strong> Streamlit, REST APIs, Virtual Environments</p>
+          <p class="a4-li"><strong>• Databases:</strong> MySQL, SQLite</p>
+          <p class="a4-li"><strong>• ML Methodologies:</strong> Exploratory Data Analysis (EDA), Feature Engineering, Hyperparameter Tuning (GridSearchCV), Cross-Validation, Outlier Removal, Model Deployment</p>
+          <p class="a4-li"><strong>• Developer Tools:</strong> Visual Studio Code, PyCharm, Anaconda, Git &amp; GitHub</p>
+        </div>
+
+        <h4 class="a4-sec-title">EXPERIENCE</h4>
+        <div class="a4-rule"></div>
+        <div style="display:flex; justify-content:space-between; font-size:10pt; line-height:12pt;">
+          <strong>Assistant Professor – Computer Science &amp; Engineering</strong>
+          <strong><em>September 2026 – Present</em></strong>
+        </div>
+        <div style="font-size:9.5pt; font-style:italic; line-height:12pt; margin-bottom:2pt;">Modern Group of Colleges, Pandori, Mukerian</div>
+        <p class="a4-li"><strong>•</strong> Deliver undergraduate lectures and practical lab sessions in Python Programming, Database Management Systems (DBMS), Distributed DBMS, and Software Engineering.</p>
+        <p class="a4-li"><strong>•</strong> Mentor and audit 7th-semester B.Tech CSE final-year capstone projects, guiding database architecture, code quality, and system documentation.</p>
+        <p class="a4-li" style="margin-bottom:5pt;"><strong>•</strong> Design structured course plans, technical assessments, and hands-on coding workflows aligned with university curricula.</p>
+
+        <div style="display:flex; justify-content:space-between; font-size:10pt; line-height:12pt;">
+          <strong>Programming &amp; Competitive Exam Trainer</strong>
+          <strong><em>March 2022 – July 2022</em></strong>
+        </div>
+        <div style="font-size:9.5pt; font-style:italic; line-height:12pt; margin-bottom:2pt;">Atal’s Academy, Mukerian</div>
+        <p class="a4-li" style="margin-bottom:9pt;"><strong>•</strong> Trained students in core programming languages and quantitative problem-solving for competitive examinations (NDA and Army).</p>
+
+        <h4 class="a4-sec-title">RESEARCH &amp; PUBLICATIONS</h4>
+        <div class="a4-rule"></div>
+        <div style="font-size:9.5pt; font-weight:700; line-height:11.5pt;">Energy-Aware Retrieval-Augmented Generation (Green-RAG): Coupling Submodular Adaptive Chunking with Retrieval-</div>
+        <div style="display:flex; justify-content:space-between; font-size:9.5pt; line-height:11.5pt; margin-bottom:2pt;">
+          <strong>Guided Early-Exit Decoding</strong>
+          <em>Co-Author (2026)</em>
+        </div>
+        <p class="a4-li"><strong>•</strong> Co-authored an academic research manuscript optimizing Large Language Model (LLM) inference efficiency and energy consumption in RAG pipelines.</p>
+        <p class="a4-li" style="margin-bottom:9pt;"><strong>•</strong> Formulated an adaptive chunking and retrieval-guided early-exit decoding approach to reduce computational latency while maintaining retrieval accuracy.</p>
+
+        <h4 class="a4-sec-title">KEY PROJECTS</h4>
+        <div class="a4-rule"></div>
+        <div style="font-size:10.4pt; line-height:12.5pt;"><strong>GuardEye Surveillance Platform</strong> | <em>Python, PyTorch, YOLOv8, OpenCV, Streamlit, Deep Learning</em></div>
+        <p class="a4-li"><strong>•</strong> Engineered a real-time AI surveillance platform featuring automated flame detection and threat recognition.</p>
+        <p class="a4-li" style="margin-bottom:4pt;"><strong>•</strong> Leveraged computer vision pipelines to process live video feeds with minimal latency and high anomaly detection accuracy.</p>
+
+        <div style="font-size:10.4pt; line-height:12.5pt;"><strong>Integrated Recommendation and Prediction System</strong> | <em>Python, Streamlit, Collaborative Filtering, XGBoost</em></div>
+        <p class="a4-li"><strong>•</strong> Developed a unified recommendation and prediction engine combining collaborative filtering with regression modeling.</p>
+        <p class="a4-li" style="margin-bottom:4pt;"><strong>•</strong> Conducted comprehensive EDA, missing-value imputation, feature engineering, and cross-validated hyperparameter tuning to maximize accuracy.</p>
+
+        <div style="font-size:10.4pt; line-height:12.5pt;"><strong>Online Food Ordering Application</strong> | <em>SQLite, REST APIs, React.js (JSX), CSS</em></div>
+        <p class="a4-li"><strong>•</strong> Built a full-stack web application integrating persistent SQLite database connectivity, user authentication, and REST APIs for dynamic data retrieval.</p>
+        <p class="a4-li" style="margin-bottom:4pt;"><strong>•</strong> Engineered a responsive web interface using component-based architecture and custom modular CSS styling.</p>
+
+        <div style="font-size:10.4pt; line-height:12.5pt;"><strong>Textual and Facial Sentiment Analysis</strong> | <em>Python, NLP, OpenCV, Random Forest</em></div>
+        <p class="a4-li"><strong>•</strong> Engineered a multimodal AI/ML system fusing textual and facial emotion recognition into a unified classification pipeline.</p>
+        <p class="a4-li" style="margin-bottom:4pt;"><strong>•</strong> Applied NLP preprocessing (tokenization, TF-IDF) alongside computer vision techniques to achieve strong classification accuracy.</p>
+
+        <div style="font-size:10.4pt; line-height:12.5pt;"><strong>House Price Prediction System</strong> | <em>Python, Scikit-learn, Pandas, Streamlit</em></div>
+        <p class="a4-li"><strong>•</strong> Built a regression pipeline integrating 23 features selected via Recursive Feature Elimination (RFE) and tuned with GridSearchCV.</p>
+        <p class="a4-li" style="margin-bottom:4pt;"><strong>•</strong> Benchmarked Linear Regression, Ridge, Lasso, and Gradient Boosting models to deliver accurate R² and RMSE forecasts.</p>
+
+        <div style="font-size:10.4pt; line-height:12.5pt;"><strong>Hotel Management System</strong> | <em>Python, QR Generation Libraries</em></div>
+        <p class="a4-li"><strong>•</strong> Developed a role-based management system enforcing separate authorization levels for administrators and employees.</p>
+        <p class="a4-li"><strong>•</strong> Implemented real-time room status updates, dynamic payment QR code generation, and automated downloadable billing.</p>
+      </div>
+
+      <!-- PAGE 2 OF 2 -->
+      <div class="a4-sheet" style="padding: 34pt 36pt 28pt 36pt;">
+        <h4 class="a4-sec-title">TRAINING, CERTIFICATIONS &amp; RECOGNITION</h4>
+        <div class="a4-rule"></div>
+        <div style="margin-bottom:18pt;">
+          <p class="a4-li"><strong>• Data Science (AI &amp; ML) Training (Weekend Batch) —</strong> Ducat, Noida (January 2026 – Present)</p>
+          <p class="a4-li"><strong>• Certified in Python, Artificial Intelligence &amp; Machine Learning (Level-2 &amp; Level-3) —</strong> IIT Ropar</p>
+          <p class="a4-li"><strong>• AI &amp; ML Internship Training Certification —</strong> Pisoft Informatics Pvt. Ltd., Mohali</p>
+          <p class="a4-li"><strong>• Java Internship Training Certification —</strong> Pisoft Informatics Pvt. Ltd., Mohali</p>
+          <p class="a4-li"><strong>• Data Analytics Job Simulation ---</strong> Deloitte</p>
+          <p class="a4-li"><strong>• Internship Selection:</strong> Awarded an official Internship Offer Letter by Pisoft Informatics Pvt. Ltd., Mohali.</p>
+        </div>
+
+        <h4 class="a4-sec-title">EDUCATION</h4>
+        <div class="a4-rule"></div>
+        <div style="padding-left:5.4pt; padding-right:4.5pt;">
+          <div style="display:flex; justify-content:space-between; font-size:9.5pt; line-height:12pt;">
+            <strong>Bachelor of Technology in Computer Science and Engineering</strong>
+            <em>2022 – 2026</em>
+          </div>
+          <div style="font-size:9.5pt; line-height:12pt; margin-bottom:10pt;">
+            Sardar Beant Singh State University, Gurdaspur &nbsp;—&nbsp; <strong>CGPA: 9.5</strong>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; font-size:9.5pt; line-height:12pt;">
+            <strong>Higher Secondary Education (Class XII)</strong>
+            <em>2021 – 2022</em>
+          </div>
+          <div style="font-size:9.5pt; line-height:12pt; margin-bottom:10pt;">
+            Govt. Sen. Sec. School, Hardo Khundpur &nbsp;—&nbsp; <strong>94%</strong>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; font-size:9.5pt; line-height:12pt;">
+            <strong>Secondary Education (Class X)</strong>
+            <em>2019 – 2020</em>
+          </div>
+          <div style="font-size:9.5pt; line-height:12pt;">
+            LRCM School, Budhabarh &nbsp;—&nbsp; <strong>Grade: A+</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE (CTRL+K) -->
+  <div id="cmd-modal" class="fixed inset-0 z-50 hidden items-start justify-center pt-20 px-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-2xl glass-olive overflow-hidden shadow-2xl">
+      <div class="flex items-center px-4 py-3 border-b border-white/10">
+        <input id="cmd-input" type="text" placeholder="Jump to chapter, project, skill, or Resume PDF..." class="w-full bg-transparent text-sm text-warmcream placeholder-gray-400 focus:outline-none font-mono" />
+        <button onclick="closeCmdPalette()" class="text-xs font-mono text-gray-400 hover:text-white ml-2">ESC</button>
+      </div>
+      <div id="cmd-list" class="max-h-72 overflow-y-auto p-2 space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-box" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-3 px-4 py-2.5 rounded-xl bg-obsidian/95 border border-olivegold/45 text-xs text-warmcream shadow-2xl">
+    <span id="toast-msg"></span>
+    <button id="toast-action" class="hidden px-2.5 py-1 rounded-md bg-olivegold text-matte font-semibold text-[11px]"></button>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. CHAPTER CONFIG & GUIDE DIALOGUES
+       ========================================================================= */
+    const CHAPTERS = [
+      { id: 0, label: '01 / 08 · INTRO', side: 'right', msg: "Sat Sri Akal! Swipe or scroll down to explore Jaspreet's AI/ML & Software Engineering reel." },
+      { id: 1, label: '02 / 08 · DNA', side: 'left', msg: "Bridging CSE Assistant Professor rigour with real-time deep learning & SQL systems." },
+      { id: 2, label: '03 / 08 · SKILLS', side: 'right', msg: "Watch all 33 circular skill orbs orbit and unfold! Hover any orb to trace neural links." },
+      { id: 3, label: '04 / 08 · AI BUILDS', side: 'left', msg: "Every AI project includes an honest 'What Broke → What Changed' engineering note." },
+      { id: 4, label: '05 / 08 · SQL & FULL-STACK', side: 'right', msg: "Click any card to inspect its pipeline architecture and reliability fixes." },
+      { id: 5, label: '06 / 08 · GREEN-RAG', side: 'left', msg: "Toggle Standard RAG vs. Green-RAG (2026) to see our early-exit latency gains." },
+      { id: 6, label: '07 / 08 · CREDENTIALS', side: 'right', msg: "9.5 CGPA at SBSSU, IIT Ropar, Ducat Noida, Pisoft Mohali & Deloitte Simulation." },
+      { id: 7, label: '08 / 08 · CONNECT', side: 'left', msg: "Reach Jaspreet via Email, LinkedIn, or GitHub — or grab the exact 2-page A4 PDF!" }
+    ];
+
+    let currentSlide = 0;
+    let isScrolling = false;
+    let autoPlayTimer = null;
+    let guideEnabled = true;
+
+    const slidesTrack = document.getElementById('slides-track');
+    const guideLayer = document.getElementById('guide-layer');
+    const guideBubble = document.getElementById('guide-bubble');
+    const toonWrapper = document.getElementById('toon-wrapper');
+    const hudLabel = document.getElementById('hud-chapter-label');
+    const hudSlideNum = document.getElementById('hud-slide-num');
+    const progressBar = document.getElementById('reel-progress-bar');
+
+    function initChapterDots() {
+      const nav = document.getElementById('chapter-dots');
+      nav.innerHTML = CHAPTERS.map((c, idx) => `
+        <button onclick="goToSlide(${idx})" title="${c.label}" class="w-2.5 h-2.5 rounded-full transition-all duration-300 ${idx === 0 ? 'bg-olivegold scale-125 shadow-[0_0_10px_#E5B84B]' : 'bg-white/25 hover:bg-white/60'}"></button>
+      `).join('');
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= CHAPTERS.length) return;
+      const prevSide = CHAPTERS[currentSlide].side;
+      currentSlide = index;
+      const ch = CHAPTERS[currentSlide];
+
+      slidesTrack.style.transform = `translateY(-${currentSlide * 100}%)`;
+      hudLabel.textContent = ch.label;
+      hudSlideNum.textContent = `${currentSlide + 1}/${CHAPTERS.length}`;
+      progressBar.style.width = `${((currentSlide + 1) / CHAPTERS.length) * 100}%`;
+
+      // Update right-edge dots
+      const dots = document.querySelectorAll('#chapter-dots button');
+      dots.forEach((d, i) => {
+        d.className = `w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === currentSlide ? 'bg-olivegold scale-125 shadow-[0_0_10px_#E5B84B]' : 'bg-white/25 hover:bg-white/60'}`;
+      });
+
+      // Glide Toon Guide Right <-> Left with subtle banking tilt
+      guideLayer.classList.remove('pos-left', 'pos-right');
+      guideLayer.classList.add(ch.side === 'left' ? 'pos-left' : 'pos-right');
+      guideBubble.textContent = ch.msg;
+      if (prevSide !== ch.side) {
+        toonWrapper.classList.add(ch.side === 'left' ? 'toon-tilt-left' : 'toon-tilt-right');
+        setTimeout(() => toonWrapper.classList.remove('toon-tilt-left', 'toon-tilt-right'), 550);
+      }
+
+      // Trigger Orbit -> Unfold animation when landing on Slide 3
+      if (currentSlide === 2) {
+        replaySkillUnfold();
+      }
+    }
+
+    function toggleGuide() {
+      guideEnabled = !guideEnabled;
+      guideLayer.classList.toggle('hidden-guide', !guideEnabled);
+      document.getElementById('guide-toggle-btn').innerHTML = `<span>Guide: ${guideEnabled ? 'On' : 'Off'}</span>`;
+    }
+
+    function toggleAutoPlay() {
+      const dot = document.getElementById('autoplay-dot');
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+        dot.className = 'w-2 h-2 rounded-full bg-gray-400';
+        showToast('Auto-Play Reel paused.');
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-techemerald animate-pulse';
+        showToast('Auto-Play Reel active (6s per chapter).');
+        autoPlayTimer = setInterval(() => {
+          goToSlide((currentSlide + 1) % CHAPTERS.length);
+        }, 6000);
+      }
+    }
+
+    /* =========================================================================
+       2. SMOOTH WHEEL, TOUCH SWIPE & KEYBOARD NAVIGATION
+       ========================================================================= */
+    function isAnyModalOpen() {
+      return !document.getElementById('project-modal').classList.contains('hidden') ||
+             !document.getElementById('resume-modal').classList.contains('hidden') ||
+             !document.getElementById('cmd-modal').classList.contains('hidden');
+    }
+
+    window.addEventListener('wheel', (e) => {
+      if (isAnyModalOpen()) return;
+      const activeSlide = document.querySelectorAll('.reel-slide')[currentSlide];
+      if (activeSlide) {
+        const atTop = activeSlide.scrollTop <= 2;
+        const atBottom = activeSlide.scrollTop + activeSlide.clientHeight >= activeSlide.scrollHeight - 2;
+        if (e.deltaY > 0 && !atBottom) return;
+        if (e.deltaY < 0 && !atTop) return;
+      }
+      if (isScrolling || Math.abs(e.deltaY) < 18) return;
+      isScrolling = true;
+      if (e.deltaY > 0) goToSlide(currentSlide + 1);
+      else goToSlide(currentSlide - 1);
+      setTimeout(() => { isScrolling = false; }, 680);
+    }, { passive: true });
+
+    let touchStartY = 0;
+    window.addEventListener('touchstart', (e) => {
+      if (isAnyModalOpen()) return;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    window.addEventListener('touchend', (e) => {
+      if (isAnyModalOpen()) return;
+      const diff = touchStartY - e.changedTouches[0].clientY;
+      if (Math.abs(diff) < 48) return;
+      const activeSlide = document.querySelectorAll('.reel-slide')[currentSlide];
+      if (activeSlide) {
+        const atTop = activeSlide.scrollTop <= 2;
+        const atBottom = activeSlide.scrollTop + activeSlide.clientHeight >= activeSlide.scrollHeight - 2;
+        if (diff > 0 && !atBottom) return;
+        if (diff < 0 && !atTop) return;
+      }
+      if (diff > 0) goToSlide(currentSlide + 1);
+      else goToSlide(currentSlide - 1);
+    }, { passive: true });
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openCmdPalette();
+        return;
+      }
+      if (e.key === 'Escape') {
+        closeProjectModal();
+        closeResumePreviewModal();
+        closeCmdPalette();
+        return;
+      }
+      if (isAnyModalOpen()) return;
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); goToSlide(currentSlide + 1); }
+      if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); goToSlide(currentSlide - 1); }
+    });
+
+    /* =========================================================================
+       3. ORBIT-TO-UNFOLD 3D TECHNICAL SKILLS SPHERE (33 SKILLS)
+       ========================================================================= */
+    const SKILLS = [
+      { name: 'Python', abbr: 'Py', cat: 'Languages' },
+      { name: 'Java', abbr: 'Jv', cat: 'Languages' },
+      { name: 'C++', abbr: 'C++', cat: 'Languages' },
+      { name: 'SQL', abbr: 'SQL', cat: 'Languages' },
+      { name: 'HTML', abbr: 'HT', cat: 'Languages' },
+      { name: 'CSS', abbr: 'CS', cat: 'Languages' },
+      { name: 'PyTorch', abbr: 'PT', cat: 'AI & ML' },
+      { name: 'TensorFlow', abbr: 'TF', cat: 'AI & ML' },
+      { name: 'Scikit-learn', abbr: 'SK', cat: 'AI & ML' },
+      { name: 'XGBoost', abbr: 'XG', cat: 'AI & ML' },
+      { name: 'OpenCV', abbr: 'CV', cat: 'AI & ML' },
+      { name: 'YOLOv8', abbr: 'Y8', cat: 'AI & ML' },
+      { name: 'Pandas', abbr: 'Pd', cat: 'Data' },
+      { name: 'NumPy', abbr: 'Np', cat: 'Data' },
+      { name: 'Matplotlib', abbr: 'Mp', cat: 'Data' },
+      { name: 'Seaborn', abbr: 'Sb', cat: 'Data' },
+      { name: 'Plotly', abbr: 'Pl', cat: 'Data' },
+      { name: 'Jupyter', abbr: 'Jp', cat: 'Data' },
+      { name: 'Streamlit', abbr: 'St', cat: 'Backend & SQL' },
+      { name: 'REST APIs', abbr: 'API', cat: 'Backend & SQL' },
+      { name: 'Virtual Env', abbr: 'VE', cat: 'Backend & SQL' },
+      { name: 'MySQL', abbr: 'My', cat: 'Backend & SQL' },
+      { name: 'SQLite', abbr: 'Sq', cat: 'Backend & SQL' },
+      { name: 'EDA', abbr: 'EDA', cat: 'Methodologies' },
+      { name: 'Feature Eng', abbr: 'FE', cat: 'Methodologies' },
+      { name: 'GridSearch', abbr: 'GS', cat: 'Methodologies' },
+      { name: 'Cross-Val', abbr: 'CV', cat: 'Methodologies' },
+      { name: 'Outlier Rm', abbr: 'OR', cat: 'Methodologies' },
+      { name: 'Deployment', abbr: 'Dep', cat: 'Methodologies' },
+      { name: 'VS Code', abbr: 'VS', cat: 'Methodologies' },
+      { name: 'PyCharm', abbr: 'PC', cat: 'Methodologies' },
+      { name: 'Anaconda', abbr: 'An', cat: 'Methodologies' },
+      { name: 'Git & GitHub', abbr: 'Git', cat: 'Methodologies' }
+    ];
+
+    let skillOrbs = [];
+    let orbitalMode = false;
+    let hoveredOrbIdx = -1;
+    let activeSkillCat = 'All';
+    let unfoldProgress = 0;
+
+    function initSkillsSphere() {
+      const layer = document.getElementById('skills-orb-layer');
+      layer.innerHTML = '';
+      skillOrbs = SKILLS.map((s, i) => {
+        const el = document.createElement('div');
+        el.className = 'skill-orb';
+        el.innerHTML = `<span class="font-mono font-bold text-[11px] text-olivebright leading-none">${s.abbr}</span><span class="text-[8.5px] text-gray-200 mt-0.5 truncate max-w-[50px] text-center leading-none">${s.name}</span>`;
+        el.addEventListener('mouseenter', () => { hoveredOrbIdx = i; updateSkillReadout(s); });
+        el.addEventListener('mouseleave', () => { hoveredOrbIdx = -1; });
+        el.addEventListener('click', () => { hoveredOrbIdx = i; updateSkillReadout(s); });
+        layer.appendChild(el);
+        return {
+          ...s,
+          el,
+          ring: i % 3,
+          angle: (i / SKILLS.length) * Math.PI * 2,
+          speed: (i % 2 === 0 ? 1 : -1) * (0.004 + (i % 3) * 0.002),
+          x: 0,
+          y: 0
+        };
+      });
+
+      document.querySelectorAll('.skill-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeSkillCat = btn.dataset.cat;
+          document.querySelectorAll('.skill-cat-btn').forEach(b => {
+            b.className = `skill-cat-btn px-2.5 py-1 rounded-md ${b === btn ? 'bg-olivegold text-matte font-semibold' : 'bg-white/5 text-gray-300 hover:bg-white/10'}`;
+          });
+          skillOrbs.forEach(o => {
+            o.el.classList.toggle('dimmed', activeSkillCat !== 'All' && o.cat !== activeSkillCat);
+          });
+        });
+      });
+
+      animateSkills();
+    }
+
+    function updateSkillReadout(s) {
+      document.getElementById('skill-readout').innerHTML = `
+        <span class="text-warmcream font-semibold">${s.name} <span class="text-gray-400 font-normal">· ${s.cat}</span></span>
+        <span class="font-mono text-olivegold">Neural Links Active</span>
+      `;
+    }
+
+    function replaySkillUnfold() {
+      orbitalMode = false;
+      unfoldProgress = 0;
+      document.getElementById('orbit-mode-btn').textContent = 'Orbital Mode';
+    }
+
+    function toggleOrbitalMode() {
+      orbitalMode = !orbitalMode;
+      document.getElementById('orbit-mode-btn').textContent = orbitalMode ? 'Unfold Grid' : 'Orbital Mode';
+    }
+
+    function animateSkills() {
+      const arena = document.getElementById('skills-arena');
+      const canvas = document.getElementById('skills-canvas');
+      if (arena && canvas) {
+        const w = arena.clientWidth;
+        const h = arena.clientHeight;
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, w, h);
+
+        if (!orbitalMode && unfoldProgress < 1) {
+          unfoldProgress = Math.min(1, unfoldProgress + 0.022);
+        } else if (orbitalMode && unfoldProgress > 0) {
+          unfoldProgress = Math.max(0, unfoldProgress - 0.035);
+        }
+
+        const ease = 1 - Math.pow(1 - unfoldProgress, 3);
+        const cx = w / 2;
+        const cy = h / 2;
+        const cols = w < 520 ? 6 : 9;
+        const rows = Math.ceil(skillOrbs.length / cols);
+        const cellW = (w - 64) / cols;
+        const cellH = (h - 48) / rows;
+
+        skillOrbs.forEach((o, i) => {
+          o.angle += o.speed;
+          const rx = (52 + o.ring * 50) * (w < 520 ? 0.72 : 1.15);
+          const ry = (38 + o.ring * 36) * (w < 520 ? 0.75 : 1.0);
+          const ox = cx + Math.cos(o.angle) * rx;
+          const oy = cy + Math.sin(o.angle) * ry;
+
+          const col = i % cols;
+          const row = Math.floor(i / cols);
+          const gx = 32 + col * cellW + cellW / 2;
+          const gy = 24 + row * cellH + cellH / 2 + Math.sin(Date.now() * 0.002 + i) * 3;
+
+          o.x = ox + (gx - ox) * ease;
+          o.y = oy + (gy - oy) * ease;
+          o.el.style.left = `${o.x}px`;
+          o.el.style.top = `${o.y}px`;
+        });
+
+        // Draw subtle neural links on hover
+        if (hoveredOrbIdx >= 0 && skillOrbs[hoveredOrbIdx]) {
+          const src = skillOrbs[hoveredOrbIdx];
+          ctx.strokeStyle = 'rgba(229, 184, 75, 0.45)';
+          ctx.lineWidth = 1.2;
+          skillOrbs.forEach((dst, j) => {
+            if (j !== hoveredOrbIdx && dst.cat === src.cat) {
+              ctx.beginPath();
+              ctx.moveTo(src.x, src.y);
+              ctx.lineTo(dst.x, dst.y);
+              ctx.stroke();
+            }
+          });
+        }
+      }
+      requestAnimationFrame(animateSkills);
+    }
+
+    /* =========================================================================
+       4. PROJECTS DATA (HONEST "WHAT BROKE -> WHAT CHANGED")
+       ========================================================================= */
+    const PROJECTS = [
+      {
+        group: 'ai',
+        title: 'GuardEye Surveillance Platform',
+        cat: 'Real-Time Computer Vision',
+        stack: ['Python', 'PyTorch', 'YOLOv8', 'OpenCV', 'Streamlit'],
+        desc: 'Engineered a real-time AI surveillance platform featuring automated flame detection and threat recognition over live video feeds.',
+        arch: ['Live Camera Feed', 'Multithreaded Queue', 'YOLOv8 Inference', 'OpenCV Annotator', 'Streamlit Alert UI'],
+        fix: 'Running YOLOv8 synchronously inside the video capture loop caused frame drops and UI flickering; decoupled frame capture from inference/tracking into worker threads with FPS buffering to stabilize live streams.'
+      },
+      {
+        group: 'ai',
+        title: 'Integrated Recommendation & Prediction System',
+        cat: 'Hybrid ML & RecSys',
+        stack: ['Python', 'Streamlit', 'Collaborative Filtering', 'XGBoost'],
+        desc: 'Unified recommendation and prediction engine combining collaborative filtering with cross-validated regression modeling.',
+        arch: ['Raw Interaction Data', 'EDA & Imputation', 'CF + TF-IDF Fallback', 'XGBoost Regressor', 'Streamlit Dashboard'],
+        fix: 'Sparse user-item matrices and missing values weakened cold-start recommendations; added content-based similarity fallback alongside structured imputation and cross-validated XGBoost tuning.'
+      },
+      {
+        group: 'ai',
+        title: 'Textual & Facial Sentiment Analysis',
+        cat: 'Multimodal NLP + Vision',
+        stack: ['Python', 'NLP', 'OpenCV', 'TF-IDF', 'Random Forest'],
+        desc: 'Multimodal AI/ML pipeline fusing textual emotion classification with live facial expression recognition.',
+        arch: ['Text + Face ROI', 'TF-IDF & Grayscale Norm', 'Random Forest Fusion', 'Unified Sentiment Output'],
+        fix: 'Uneven lighting and noisy raw tokens caused unstable emotion predictions; standardized grayscale face-ROI preprocessing and filtered text with TF-IDF n-grams before fusing both streams.'
+      },
+      {
+        group: 'sql',
+        title: 'Online Food Ordering Application',
+        cat: 'Full-Stack & SQLite',
+        stack: ['SQLite', 'REST APIs', 'React.js (JSX)', 'CSS'],
+        desc: 'Full-stack web application integrating persistent SQLite storage, user authentication, and REST APIs for dynamic menu and order flows.',
+        arch: ['React.js UI', 'REST API Layer', 'Auth & Validation', 'SQLite Database'],
+        fix: 'Unchecked form inputs and out-of-sync cart updates caused inconsistent order totals; added clean input validation and synced REST API responses directly with SQLite before updating the UI.'
+      },
+      {
+        group: 'sql',
+        title: 'House Price Prediction System',
+        cat: 'Regression & Feature Engineering',
+        stack: ['Python', 'Scikit-learn', 'Pandas', 'Streamlit'],
+        desc: 'Regression pipeline integrating 23 RFE-selected features tuned with GridSearchCV across Linear, Ridge, Lasso, and Gradient Boosting models.',
+        arch: ['Housing Dataset', 'Outlier Removal', '23-Feature RFE', 'GridSearchCV Benchmark', 'R² / RMSE Forecast'],
+        fix: 'Multicollinearity and extreme price outliers inflated baseline linear error; removed statistical outliers, pruned inputs to 23 high-signal features via RFE, and tuned regularized/boosting models.'
+      },
+      {
+        group: 'sql',
+        title: 'Hotel Management System',
+        cat: 'Role-Based Python & Billing',
+        stack: ['Python', 'SQLite', 'QR Generation', 'Automated Billing'],
+        desc: 'Role-based hotel operations system enforcing Admin vs. Employee permissions, live room status updates, dynamic payment QR codes, and downloadable bills.',
+        arch: ['RBAC Auth', 'Room State Engine', 'Dynamic Payment QR', 'Automated Invoice'],
+        fix: 'Manual billing risked mismatches between room totals and payment QR amounts; bound both dynamic QR generation and downloadable bills directly to the verified room-state total.'
+      }
+    ];
+
+    function renderProjects() {
+      const aiGrid = document.getElementById('ai-projects-grid');
+      const sqlGrid = document.getElementById('sql-projects-grid');
+      aiGrid.innerHTML = '';
+      sqlGrid.innerHTML = '';
+
+      PROJECTS.forEach((p, idx) => {
+        const card = `
+          <article onclick="openProjectModal(${idx})" class="p-4 rounded-2xl glass-card hover:border-olivegold/50 transition cursor-pointer flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-mono uppercase text-olivegold">${p.cat}</span>
+                <span class="text-[10px] font-mono text-gray-400 group-hover:text-olivebright">Inspect →</span>
+              </div>
+              <h3 class="font-display font-semibold text-base text-warmcream mt-1 leading-snug">${p.title}</h3>
+              <div class="mt-2 flex flex-wrap gap-1">
+                ${p.stack.slice(0, 4).map(t => `<span class="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-mono text-gray-300">${t}</span>`).join('')}
+              </div>
+              <p class="mt-2.5 text-xs text-gray-300 leading-relaxed">${p.desc}</p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-white/10 text-[11px] text-gray-300 leading-snug">
+              <span class="font-mono text-red-300 font-semibold">Fix:</span> ${p.fix}
+            </div>
+          </article>
+        `;
+        if (p.group === 'ai') aiGrid.innerHTML += card;
+        else sqlGrid.innerHTML += card;
+      });
+    }
+
+    function openProjectModal(idx) {
+      const p = PROJECTS[idx];
+      document.getElementById('pm-cat').textContent = p.cat;
+      document.getElementById('pm-title').textContent = p.title;
+      document.getElementById('pm-stack').innerHTML = p.stack.map(t => `<span class="px-2 py-0.5 rounded-md bg-white/10 text-[11px] font-mono text-olivebright">${t}</span>`).join('');
+      document.getElementById('pm-desc').textContent = p.desc;
+      document.getElementById('pm-arch').innerHTML = p.arch.map((step, i) => `<span>${step}</span>${i < p.arch.length - 1 ? '<span class="text-olivegold">→</span>' : ''}`).join('');
+      document.getElementById('pm-fix').textContent = p.fix;
+      const m = document.getElementById('project-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const m = document.getElementById('project-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    /* =========================================================================
+       5. GREEN-RAG SIMULATOR & Q&A GUIDE (NO PHONE NUMBER)
+       ========================================================================= */
+    function setRagMode(mode) {
+      const isGreen = mode === 'green';
+      document.getElementById('rag-btn-green').className = `px-3 py-1.5 rounded-lg text-xs font-mono ${isGreen ? 'bg-techemerald text-matte font-bold' : 'bg-white/10 text-gray-200 border border-white/10'}`;
+      document.getElementById('rag-btn-std').className = `px-3 py-1.5 rounded-lg text-xs font-mono ${!isGreen ? 'bg-olivegold text-matte font-bold' : 'bg-white/10 text-gray-200 border border-white/10'}`;
+      document.getElementById('rag-status-badge').textContent = isGreen ? 'Adaptive Early-Exit Active' : 'Fixed Full-Depth Decoding';
+      document.getElementById('rag-s1').textContent = isGreen ? 'Submodular Adaptive Chunking' : 'Fixed-Size Token Chunking';
+      document.getElementById('rag-s3').textContent = isGreen ? 'Retrieval-Guided Early Exit' : 'All Transformer Layers Run';
+      document.getElementById('rag-lat-val').textContent = isGreen ? '-38% Faster' : 'Baseline (1.0x)';
+      document.getElementById('rag-lat-bar').style.width = isGreen ? '58%' : '94%';
+      document.getElementById('rag-eng-val').textContent = isGreen ? '-42% Lower' : 'Baseline (1.0x)';
+      document.getElementById('rag-eng-bar').style.width = isGreen ? '52%' : '92%';
+      document.getElementById('rag-acc-val').textContent = isGreen ? 'Maintained (96.4%)' : '96.6% Baseline';
+      document.getElementById('rag-acc-bar').style.width = isGreen ? '96%' : '97%';
+    }
+
+    function askGuide(topic) {
+      const replies = {
+        roles: 'Jaspreet is targeting Software Engineer, AI/ML Engineer, Python Developer, and SQL/Data Systems roles — combining a 9.5 CGPA B.Tech CSE record with applied deep learning & faculty experience.',
+        location: 'Based in Mukerian, Punjab, and open to On-site / Hybrid opportunities in Delhi NCR, Noida, Mohali, Chandigarh, Bengaluru, as well as Remote roles.',
+        guardeye: 'In GuardEye, synchronous YOLOv8 inference caused video lag and flickering. Decoupling frame capture from inference/tracking into worker threads with FPS buffering stabilized the live stream.',
+        contact: 'You can reach Jaspreet via Email (jaspreetsinghjp178@gmail.com), LinkedIn, or GitHub — all linked directly on this card and in the Hero header.'
+      };
+      document.getElementById('qa-response').textContent = replies[topic] || '';
+    }
+
+    /* =========================================================================
+       6. COMMAND PALETTE (CTRL+K) — NO PHONE ENTRIES
+       ========================================================================= */
+    const CMD_ITEMS = [
+      { label: 'Download Exact Resume_Jaspreet_Singh.pdf', hint: 'PDF', action: () => handleResumeAction(true) },
+      { label: 'Preview 2-Page A4 Resume', hint: 'Modal', action: () => openResumePreviewModal() },
+      { label: 'Chapter 1: Intro & Academic Record', hint: 'Slide 1', action: () => goToSlide(0) },
+      { label: 'Chapter 3: Orbit-to-Unfold 3D Skills Sphere', hint: 'Slide 3', action: () => goToSlide(2) },
+      { label: 'Chapter 4: AI & Computer Vision Projects', hint: 'Slide 4', action: () => goToSlide(3) },
+      { label: 'Chapter 5: Software & SQL Systems', hint: 'Slide 5', action: () => goToSlide(4) },
+      { label: 'Chapter 6: Green-RAG (2026) Research Simulator', hint: 'Slide 6', action: () => goToSlide(5) },
+      { label: 'Chapter 7: Experience, Education & Deloitte Cert', hint: 'Slide 7', action: () => goToSlide(6) },
+      { label: 'Chapter 8: Contact (Email, LinkedIn, GitHub)', hint: 'Slide 8', action: () => goToSlide(7) },
+      { label: 'Open LinkedIn Profile', hint: 'External', action: () => window.open('https://www.linkedin.com/in/jaspreet-singh-460aba36b/', '_blank') },
+      { label: 'Open GitHub Profile', hint: 'External', action: () => window.open('https://github.com/Jaspreet-Singh-jp', '_blank') }
+    ];
+
+    function openCmdPalette() {
+      const m = document.getElementById('cmd-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      const inp = document.getElementById('cmd-input');
+      inp.value = '';
+      renderCmdList('');
+      setTimeout(() => inp.focus(), 40);
+    }
+
+    function closeCmdPalette() {
+      const m = document.getElementById('cmd-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function renderCmdList(q) {
+      const list = document.getElementById('cmd-list');
+      const filtered = CMD_ITEMS.filter(it => it.label.toLowerCase().includes(q.toLowerCase()));
+      list.innerHTML = filtered.map((it, idx) => `
+        <button onclick="runCmd(${CMD_ITEMS.indexOf(it)})" class="w-full px-3 py-2 rounded-lg hover:bg-white/10 flex items-center justify-between text-left text-xs text-warmcream transition">
+          <span>${it.label}</span>
+          <span class="font-mono text-[10px] text-olivegold">${it.hint}</span>
+        </button>
+      `).join('');
+    }
+
+    function runCmd(idx) {
+      closeCmdPalette();
+      CMD_ITEMS[idx].action();
+    }
+
+    document.getElementById('cmd-input').addEventListener('input', (e) => renderCmdList(e.target.value));
+
+    /* =========================================================================
+       7. EXACT 1:1 PURE-JS PDF 1.4 GENERATOR (Resume_Jaspreet_Singh_3.pdf)
+          - True 2-Page A4 (595.32 x 841.92 pt)
+          - Standard Type-1 Times Fonts (/F1, /F2, /F3, /F4) with /WinAnsiEncoding
+          - Adobe AFM Character Width Tables for exact alignment & right-aligned dates
+          - Real clickable /Link /URI annotation for LinkedIn
+          - ZERO phone number
+       ========================================================================= */
+    const AFM_WIDTHS = {
+      F1: { ' ':250,'!':333,'"':408,'#':500,'$':500,'%':833,'&':778,"'":180,'(':333,')':333,'*':500,'+':564,',':250,'-':333,'.':250,'/':278,'0':500,'1':500,'2':500,'3':500,'4':500,'5':500,'6':500,'7':500,'8':500,'9':500,':':278,';':278,'<':564,'=':564,'>':564,'?':444,'@':921,'A':722,'B':667,'C':667,'D':722,'E':611,'F':556,'G':722,'H':722,'I':333,'J':389,'K':722,'L':611,'M':889,'N':722,'O':722,'P':556,'Q':722,'R':667,'S':556,'T':611,'U':722,'V':722,'W':944,'X':722,'Y':722,'Z':611,'[':333,'\\':278,']':333,'^':469,'_':500,'`':333,'a':444,'b':500,'c':444,'d':500,'e':444,'f':333,'g':500,'h':500,'i':278,'j':278,'k':500,'l':278,'m':778,'n':500,'o':500,'p':500,'q':500,'r':333,'s':389,'t':278,'u':500,'v':500,'w':722,'x':500,'y':500,'z':444,'|':200,'•':350,'–':500,'—':1000,'’':333,'²':300 },
+      F2: { ' ':250,'!':333,'"':555,'#':500,'$':500,'%':1000,'&':833,"'":278,'(':333,')':333,'*':500,'+':570,',':250,'-':333,'.':250,'/':278,'0':500,'1':500,'2':500,'3':500,'4':500,'5':500,'6':500,'7':500,'8':500,'9':500,':':333,';':333,'<':570,'=':570,'>':570,'?':500,'@':930,'A':722,'B':667,'C':722,'D':722,'E':667,'F':611,'G':778,'H':778,'I':389,'J':500,'K':778,'L':667,'M':944,'N':722,'O':778,'P':611,'Q':778,'R':722,'S':556,'T':667,'U':722,'V':722,'W':1000,'X':722,'Y':722,'Z':667,'[':333,'\\':278,']':333,'^':581,'_':500,'`':333,'a':500,'b':556,'c':444,'d':556,'e':444,'f':333,'g':500,'h':556,'i':278,'j':333,'k':556,'l':278,'m':833,'n':556,'o':500,'p':556,'q':556,'r':444,'s':389,'t':333,'u':556,'v':500,'w':722,'x':500,'y':500,'z':444,'|':220,'•':350,'–':500,'—':1000,'’':333,'²':300 },
+      F3: { ' ':250,'!':333,'"':420,'#':500,'$':500,'%':833,'&':778,"'":214,'(':333,')':333,'*':500,'+':675,',':250,'-':333,'.':250,'/':278,'0':500,'1':500,'2':500,'3':500,'4':500,'5':500,'6':500,'7':500,'8':500,'9':500,':':333,';':333,'<':675,'=':675,'>':675,'?':500,'@':920,'A':611,'B':611,'C':667,'D':722,'E':611,'F':611,'G':722,'H':722,'I':333,'J':444,'K':667,'L':556,'M':833,'N':667,'O':722,'P':611,'Q':722,'R':611,'S':500,'T':556,'U':722,'V':611,'W':833,'X':611,'Y':556,'Z':556,'[':389,'\\':278,']':389,'^':422,'_':500,'`':333,'a':500,'b':500,'c':444,'d':500,'e':444,'f':278,'g':500,'h':500,'i':278,'j':278,'k':444,'l':278,'m':722,'n':500,'o':500,'p':500,'q':500,'r':389,'s':389,'t':278,'u':500,'v':444,'w':667,'x':444,'y':444,'z':389,'|':275,'•':350,'–':500,'—':1000,'’':333,'²':300 },
+      F4: { ' ':250,'!':389,'"':555,'#':500,'$':500,'%':833,'&':778,"'":278,'(':333,')':333,'*':500,'+':570,',':250,'-':333,'.':250,'/':278,'0':500,'1':500,'2':500,'3':500,'4':500,'5':500,'6':500,'7':500,'8':500,'9':500,':':333,';':333,'<':570,'=':570,'>':570,'?':500,'@':832,'A':667,'B':667,'C':667,'D':722,'E':667,'F':667,'G':722,'H':778,'I':389,'J':500,'K':667,'L':611,'M':889,'N':722,'O':722,'P':611,'Q':722,'R':667,'S':556,'T':611,'U':722,'V':667,'W':889,'X':667,'Y':611,'Z':611,'[':333,'\\':278,']':333,'^':570,'_':500,'`':333,'a':500,'b':500,'c':444,'d':500,'e':444,'f':333,'g':500,'h':556,'i':278,'j':278,'k':500,'l':278,'m':778,'n':556,'o':500,'p':500,'q':500,'r':389,'s':389,'t':278,'u':556,'v':444,'w':667,'x':500,'y':444,'z':389,'|':220,'•':350,'–':500,'—':1000,'’':333,'²':300 }
+    };
+
+    function measureTextPt(text, fontKey, fontSize) {
+      const tbl = AFM_WIDTHS[fontKey] || AFM_WIDTHS.F1;
+      let sum = 0;
+      for (let i = 0; i < text.length; i++) {
+        sum += (tbl[text[i]] !== undefined ? tbl[text[i]] : 500);
+      }
+      return (sum / 1000) * fontSize;
+    }
+
+    function encodePdfWinAnsi(str) {
+      let out = '';
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i];
+        if (ch === '\\') out += '\\\\';
+        else if (ch === '(') out += '\\(';
+        else if (ch === ')') out += '\\)';
+        else if (ch === '•') out += '\\225';
+        else if (ch === '–') out += '\\226';
+        else if (ch === '—') out += '\\227';
+        else if (ch === '’') out += '\\222';
+        else if (ch === '²') out += '\\262';
+        else out += ch;
+      }
+      return out;
+    }
+
+    function buildExactResumePDFBlob() {
+      const PAGE_W = 595.32;
+      const PAGE_H = 841.92;
+      const yPdf = (topY, size) => +(PAGE_H - topY - size * 0.78).toFixed(2);
+
+      function makePageBuilder() {
+        const ops = [];
+        return {
+          ops,
+          text(x, topY, str, font = 'F1', size = 9.5, rgb = '0 0 0') {
+            ops.push(`${rgb} rg BT /${font} ${size} Tf ${x.toFixed(2)} ${yPdf(topY, size)} Td (${encodePdfWinAnsi(str)}) Tj ET`);
+          },
+          textCenter(cx, topY, str, font = 'F2', size = 16, rgb = '0 0 0') {
+            const w = measureTextPt(str, font, size);
+            this.text(cx - w / 2, topY, str, font, size, rgb);
+          },
+          textRight(rightX, topY, str, font = 'F4', size = 10, rgb = '0 0 0') {
+            const w = measureTextPt(str, font, size);
+            this.text(rightX - w, topY, str, font, size, rgb);
+          },
+          spans(x, topY, list, size = 9.5) {
+            let curX = x;
+            list.forEach(sp => {
+              const f = sp.f || 'F1';
+              const s = sp.s || size;
+              const rgb = sp.rgb || '0 0 0';
+              this.text(curX, topY, sp.t, f, s, rgb);
+              curX += measureTextPt(sp.t, f, s);
+            });
+            return curX;
+          },
+          rule(topY) {
+            const ry = +(PAGE_H - topY).toFixed(2);
+            ops.push(`0 0 0 rg 34.6 ${ry} 526.3 0.72 re f`);
+          },
+          sec(title, topY, ruleTopY) {
+            this.text(36.0, topY, title, 'F2', 10.6);
+            this.rule(ruleTopY);
+          }
+        };
+      }
+
+      // ---------------- PAGE 1 ----------------
+      const p1 = makePageBuilder();
+      p1.textCenter(297.66, 34.8, 'JASPREET SINGH', 'F2', 16);
+
+      // Centered Contact Line with Blue Underlined Clickable LinkedIn (NO PHONE NUMBER)
+      const cPart1 = 'jaspreetsinghjp178@gmail.com  |  ';
+      const cPart2 = 'LinkedIn';
+      const cPart3 = '  |  Mukerian, Punjab';
+      const w1 = measureTextPt(cPart1, 'F1', 10);
+      const w2 = measureTextPt(cPart2, 'F1', 10);
+      const w3 = measureTextPt(cPart3, 'F1', 10);
+      const startX = 297.66 - (w1 + w2 + w3) / 2;
+      p1.text(startX, 54.7, cPart1, 'F1', 10, '0 0 0');
+      const linkX1 = startX + w1;
+      const linkX2 = linkX1 + w2;
+      p1.text(linkX1, 54.7, cPart2, 'F1', 10, '0 0 1');
+      const linkLineY = +(yPdf(54.7, 10) - 1.3).toFixed(2);
+      p1.ops.push(`0 0 1 rg ${linkX1.toFixed(2)} ${linkLineY} ${w2.toFixed(2)} 0.48 re f`);
+      p1.text(linkX2, 54.7, cPart3, 'F1', 10, '0 0 0');
+      const linkRect = `[${linkX1.toFixed(2)} ${(linkLineY - 1).toFixed(2)} ${linkX2.toFixed(2)} ${(linkLineY + 11).toFixed(2)}]`;
+
+      // PROFESSIONAL SUMMARY
+      p1.sec('PROFESSIONAL SUMMARY', 72.8, 85.0);
+      p1.text(36.0, 89.7, 'Computer Science & Engineering graduate (9.5 CGPA) and CSE Assistant Professor bridging academic rigour with applied Artificial', 'F1', 9.5);
+      p1.text(36.0, 101.2, 'Intelligence, Computer Vision, and backend data systems. Certified in Python, AI, and Machine Learning by IIT Ropar, and Ducat,', 'F1', 9.5);
+      p1.text(36.0, 112.6, 'Noida, with hands-on experience engineering real-time deep learning platforms, optimizing Retrieval-Augmented Generation (RAG)', 'F1', 9.5);
+      p1.text(36.0, 124.1, 'workflows for LLMs, and building full-stack Python and SQL applications.', 'F1', 9.5);
+
+      // TECHNICAL SKILLS
+      p1.sec('TECHNICAL SKILLS', 155.1, 167.3);
+      p1.spans(39.6, 172.0, [{ t: '• Programming Languages: ', f: 'F2' }, { t: 'Python, Java (Proficient), C++, SQL, HTML, CSS', f: 'F1' }]);
+      p1.spans(39.6, 184.9, [{ t: '• AI & Machine Learning Frameworks: ', f: 'F2' }, { t: 'PyTorch, TensorFlow, Scikit-learn, XGBoost, OpenCV, YOLOv8', f: 'F1' }]);
+      p1.spans(39.6, 197.9, [{ t: '• Data Science & Analysis: ', f: 'F2' }, { t: 'Pandas, NumPy, Matplotlib, Seaborn, Plotly, Jupyter Notebook', f: 'F1' }]);
+      p1.spans(39.6, 210.9, [{ t: '• Backend & Deployment: ', f: 'F2' }, { t: 'Streamlit, REST APIs, Virtual Environments', f: 'F1' }]);
+      p1.spans(39.6, 223.8, [{ t: '• Databases: ', f: 'F2' }, { t: 'MySQL, SQLite', f: 'F1' }]);
+      p1.spans(39.6, 236.8, [{ t: '• ML Methodologies: ', f: 'F2' }, { t: 'Exploratory Data Analysis (EDA), Feature Engineering, Hyperparameter Tuning (GridSearchCV), Cross-', f: 'F1' }]);
+      p1.text(47.5, 248.3, 'Validation, Outlier Removal, Model Deployment', 'F1', 9.5);
+      p1.spans(39.6, 261.3, [{ t: '• Developer Tools: ', f: 'F2' }, { t: 'Visual Studio Code, PyCharm, Anaconda, Git & GitHub', f: 'F1' }]);
+
+      // EXPERIENCE
+      p1.sec('EXPERIENCE', 278.9, 291.0);
+      p1.text(36.0, 296.3, 'Assistant Professor – Computer Science & Engineering', 'F2', 10);
+      p1.textRight(560.9, 296.3, 'September 2026 – Present', 'F4', 10);
+      p1.text(36.0, 309.3, 'Modern Group of Colleges, Pandori, Mukerian', 'F3', 9.5);
+      p1.spans(39.6, 322.3, [{ t: '• ', f: 'F2' }, { t: 'Deliver undergraduate lectures and practical lab sessions in Python Programming, Database Management Systems (DBMS),', f: 'F1' }]);
+      p1.text(47.5, 333.7, 'Distributed DBMS, and Software Engineering.', 'F1', 9.5);
+      p1.spans(39.6, 346.6, [{ t: '• ', f: 'F2' }, { t: 'Mentor and audit 7th-semester B.Tech CSE final-year capstone projects, guiding database architecture, code quality, and system', f: 'F1' }]);
+      p1.text(47.5, 358.1, 'documentation.', 'F1', 9.5);
+      p1.spans(39.6, 371.1, [{ t: '• ', f: 'F2' }, { t: 'Design structured course plans, technical assessments, and hands-on coding workflows aligned with university curricula.', f: 'F1' }]);
+
+      p1.text(36.0, 385.7, 'Programming & Competitive Exam Trainer', 'F2', 10);
+      p1.textRight(560.9, 385.7, 'March 2022 – July 2022', 'F4', 10);
+      p1.text(36.0, 398.7, 'Atal’s Academy, Mukerian', 'F3', 9.5);
+      p1.spans(39.6, 411.7, [{ t: '• ', f: 'F2' }, { t: 'Trained students in core programming languages and quantitative problem-solving for competitive examinations (NDA and Army).', f: 'F1' }]);
+
+      // RESEARCH & PUBLICATIONS
+      p1.sec('RESEARCH & PUBLICATIONS', 429.3, 441.3);
+      p1.text(36.0, 446.5, 'Energy-Aware Retrieval-Augmented Generation (Green-RAG): Coupling Submodular Adaptive Chunking with Retrieval-', 'F2', 9.5);
+      p1.text(36.0, 458.0, 'Guided Early-Exit Decoding', 'F2', 9.5);
+      p1.textRight(560.9, 458.0, 'Co-Author (2026)', 'F3', 9.5);
+      p1.spans(39.6, 470.5, [{ t: '• ', f: 'F2' }, { t: 'Co-authored an academic research manuscript optimizing Large Language Model (LLM) inference efficiency and energy consumption', f: 'F1' }]);
+      p1.text(47.5, 482.0, 'in RAG pipelines.', 'F1', 9.5);
+      p1.spans(39.6, 495.0, [{ t: '• ', f: 'F2' }, { t: 'Formulated an adaptive chunking and retrieval-guided early-exit decoding approach to reduce computational latency while', f: 'F1' }]);
+      p1.text(47.5, 506.4, 'maintaining retrieval accuracy.', 'F1', 9.5);
+
+      // KEY PROJECTS
+      p1.sec('KEY PROJECTS', 524.0, 536.1);
+      p1.spans(36.0, 541.4, [{ t: 'GuardEye Surveillance Platform', f: 'F2', s: 10.6 }, { t: ' | ', f: 'F1', s: 10.6 }, { t: 'Python, PyTorch, YOLOv8, OpenCV, Streamlit, Deep Learning', f: 'F3', s: 10.6 }]);
+      p1.spans(39.6, 555.0, [{ t: '• ', f: 'F2' }, { t: 'Engineered a real-time AI surveillance platform featuring automated flame detection and threat recognition.', f: 'F1' }]);
+      p1.spans(39.6, 567.9, [{ t: '• ', f: 'F2' }, { t: 'Leveraged computer vision pipelines to process live video feeds with minimal latency and high anomaly detection accuracy.', f: 'F1' }]);
+
+      p1.spans(36.0, 582.6, [{ t: 'Integrated Recommendation and Prediction System', f: 'F2', s: 10.6 }, { t: ' | ', f: 'F1', s: 10.6 }, { t: 'Python, Streamlit, Collaborative Filtering, XGBoost', f: 'F3', s: 10.6 }]);
+      p1.spans(39.6, 596.1, [{ t: '• ', f: 'F2' }, { t: 'Developed a unified recommendation and prediction engine combining collaborative filtering with regression modeling.', f: 'F1' }]);
+      p1.spans(39.6, 609.1, [{ t: '• ', f: 'F2' }, { t: 'Conducted comprehensive EDA, missing-value imputation, feature engineering, and cross-validated hyperparameter tuning to', f: 'F1' }]);
+      p1.text(47.5, 620.5, 'maximize accuracy.', 'F1', 9.5);
+
+      p1.spans(36.0, 635.3, [{ t: 'Online Food Ordering Application', f: 'F2', s: 10.6 }, { t: ' | ', f: 'F1', s: 10.6 }, { t: 'SQLite, REST APIs, React.js (JSX), CSS', f: 'F3', s: 10.6 }]);
+      p1.spans(39.6, 648.7, [{ t: '• ', f: 'F2' }, { t: 'Built a full-stack web application integrating persistent SQLite database connectivity, user authentication, and REST APIs for dynamic', f: 'F1' }]);
+      p1.text(47.5, 660.2, 'data retrieval.', 'F1', 9.5);
+      p1.spans(39.6, 673.2, [{ t: '• ', f: 'F2' }, { t: 'Engineered a responsive web interface using component-based architecture and custom modular CSS styling.', f: 'F1' }]);
+
+      p1.spans(36.0, 687.8, [{ t: 'Textual and Facial Sentiment Analysis', f: 'F2', s: 10.6 }, { t: ' | ', f: 'F1', s: 10.6 }, { t: 'Python, NLP, OpenCV, Random Forest', f: 'F3', s: 10.6 }]);
+      p1.spans(39.6, 701.3, [{ t: '• ', f: 'F2' }, { t: 'Engineered a multimodal AI/ML system fusing textual and facial emotion recognition into a unified classification pipeline.', f: 'F1' }]);
+      p1.spans(39.6, 714.2, [{ t: '• ', f: 'F2' }, { t: 'Applied NLP preprocessing (tokenization, TF-IDF) alongside computer vision techniques to achieve strong classification accuracy.', f: 'F1' }]);
+
+      p1.spans(36.0, 728.9, [{ t: 'House Price Prediction System', f: 'F2', s: 10.6 }, { t: ' | ', f: 'F1', s: 10.6 }, { t: 'Python, Scikit-learn, Pandas, Streamlit', f: 'F3', s: 10.6 }]);
+      p1.spans(39.6, 742.4, [{ t: '• ', f: 'F2' }, { t: 'Built a regression pipeline integrating 23 features selected via Recursive Feature Elimination (RFE) and tuned with GridSearchCV.', f: 'F1' }]);
+      p1.spans(39.6, 755.4, [{ t: '• ', f: 'F2' }, { t: 'Benchmarked Linear Regression, Ridge, Lasso, and Gradient Boosting models to deliver accurate R² and RMSE forecasts.', f: 'F1' }]);
+
+      p1.spans(36.0, 770.0, [{ t: 'Hotel Management System', f: 'F2', s: 10.6 }, { t: ' | ', f: 'F1', s: 10.6 }, { t: 'Python, QR Generation Libraries', f: 'F3', s: 10.6 }]);
+      p1.spans(39.6, 783.6, [{ t: '• ', f: 'F2' }, { t: 'Developed a role-based management system enforcing separate authorization levels for administrators and employees.', f: 'F1' }]);
+      p1.spans(39.6, 796.6, [{ t: '• ', f: 'F2' }, { t: 'Implemented real-time room status updates, dynamic payment QR code generation, and automated downloadable billing.', f: 'F1' }]);
+
+      // ---------------- PAGE 2 ----------------
+      const p2 = makePageBuilder();
+      p2.sec('TRAINING, CERTIFICATIONS & RECOGNITION', 34.0, 46.1);
+      p2.spans(39.6, 50.8, [{ t: '• Data Science (AI & ML) Training (Weekend Batch) — ', f: 'F2' }, { t: 'Ducat, Noida (January 2026 – Present)', f: 'F1' }]);
+      p2.spans(39.6, 63.7, [{ t: '• Certified in Python, Artificial Intelligence & Machine Learning (Level-2 & Level-3) — ', f: 'F2' }, { t: 'IIT Ropar', f: 'F1' }]);
+      p2.spans(39.6, 76.7, [{ t: '• AI & ML Internship Training Certification — ', f: 'F2' }, { t: 'Pisoft Informatics Pvt. Ltd., Mohali', f: 'F1' }]);
+      p2.spans(39.6, 89.7, [{ t: '• Java Internship Training Certification — ', f: 'F2' }, { t: 'Pisoft Informatics Pvt. Ltd., Mohali', f: 'F1' }]);
+      p2.spans(39.6, 102.6, [{ t: '• Data Analytics Job Simulation --- ', f: 'F2' }, { t: 'Deloitte', f: 'F1' }]);
+      p2.spans(39.6, 115.6, [{ t: '• Internship Selection: ', f: 'F2' }, { t: 'Awarded an official Internship Offer Letter by Pisoft Informatics Pvt. Ltd., Mohali.', f: 'F1' }]);
+
+      p2.sec('EDUCATION', 146.3, 158.3);
+      p2.text(41.4, 163.0, 'Bachelor of Technology in Computer Science and Engineering', 'F2', 9.5);
+      p2.textRight(556.4, 163.0, '2022 – 2026', 'F3', 9.5);
+      p2.spans(41.4, 174.5, [{ t: 'Sardar Beant Singh State University, Gurdaspur  —  ', f: 'F1' }, { t: 'CGPA: 9.5', f: 'F2' }]);
+
+      p2.text(41.4, 196.3, 'Higher Secondary Education (Class XII)', 'F2', 9.5);
+      p2.textRight(556.4, 196.3, '2021 – 2022', 'F3', 9.5);
+      p2.spans(41.4, 208.8, [{ t: 'Govt. Sen. Sec. School, Hardo Khundpur  —  ', f: 'F1' }, { t: '94%', f: 'F2' }]);
+
+      p2.text(41.4, 231.3, 'Secondary Education (Class X)', 'F2', 9.5);
+      p2.textRight(556.4, 231.3, '2019 – 2020', 'F3', 9.5);
+      p2.spans(41.4, 243.7, [{ t: 'LRCM School, Budhabarh  —  ', f: 'F1' }, { t: 'Grade: A+', f: 'F2' }]);
+
+      // Assemble PDF 1.4 Objects
+      const stream1 = p1.ops.join('\n');
+      const stream2 = p2.ops.join('\n');
+
+      const objects = [
+        '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+        '2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>\nendobj\n',
+        `3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PAGE_W} ${PAGE_H}] /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R /F4 8 0 R >> >> /Contents 9 0 R /Annots [11 0 R] >>\nendobj\n`,
+        `4 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PAGE_W} ${PAGE_H}] /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R /F4 8 0 R >> >> /Contents 10 0 R >>\nendobj\n`,
+        '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>\nendobj\n',
+        '6 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>\nendobj\n',
+        '7 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic /Encoding /WinAnsiEncoding >>\nendobj\n',
+        '8 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Times-BoldItalic /Encoding /WinAnsiEncoding >>\nendobj\n',
+        `9 0 obj\n<< /Length ${stream1.length} >>\nstream\n${stream1}\nendstream\nendobj\n`,
+        `10 0 obj\n<< /Length ${stream2.length} >>\nstream\n${stream2}\nendstream\nendobj\n`,
+        `11 0 obj\n<< /Type /Annot /Subtype /Link /Rect ${linkRect} /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://www.linkedin.com/in/jaspreet-singh-460aba36b/) >> >>\nendobj\n`
+      ];
+
+      let pdf = '%PDF-1.4\n';
+      const offsets = [0];
+      objects.forEach(obj => {
+        offsets.push(pdf.length);
+        pdf += obj;
+      });
+      const xrefPos = pdf.length;
+      pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+      for (let i = 1; i <= objects.length; i++) {
+        pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+      }
+      pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+
+      return new Blob([pdf], { type: 'application/pdf' });
+    }
+
+    function downloadExactResumePDF() {
+      try {
+        const blob = buildExactResumePDFBlob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Resume_Jaspreet_Singh.pdf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast('Downloaded exact 2-page Resume_Jaspreet_Singh.pdf', 'Preview A4', openResumePreviewModal);
+      } catch (err) {
+        openResumePreviewModal();
+        showToast('Opened A4 Resume Preview — click Print / Save PDF.');
+      }
+    }
+
+    function handleResumeAction(alsoPreview) {
+      downloadExactResumePDF();
+      if (alsoPreview) {
+        openResumePreviewModal();
+      }
+    }
+
+    function openResumePreviewModal() {
+      const m = document.getElementById('resume-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      scaleA4Sheets();
+    }
+
+    function closeResumePreviewModal() {
+      const m = document.getElementById('resume-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function scaleA4Sheets() {
+      const vw = window.innerWidth;
+      const scale = vw < 840 ? Math.min(1, (vw - 32) / 794) : 1;
+      document.querySelectorAll('.a4-sheet').forEach(sheet => {
+        sheet.style.transform = scale < 1 ? `scale(${scale})` : 'none';
+        sheet.style.marginBottom = scale < 1 ? `-${(1 - scale) * 1122}px` : '0px';
+      });
+    }
+    window.addEventListener('resize', scaleA4Sheets);
+
+    /* =========================================================================
+       8. CLIPBOARD & TOAST UTILITIES
+       ========================================================================= */
+    function copyText(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
+
+    let toastTimer = null;
+    function showToast(msg, actionLabel, actionFn) {
+      const box = document.getElementById('toast-box');
+      const act = document.getElementById('toast-action');
+      document.getElementById('toast-msg').textContent = msg;
+      if (actionLabel && actionFn) {
+        act.textContent = actionLabel;
+        act.classList.remove('hidden');
+        act.onclick = actionFn;
+      } else {
+        act.classList.add('hidden');
+      }
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+      }, 4200);
+    }
+
+    /* =========================================================================
+       INIT ON LOAD
+       ========================================================================= */
+    window.onload = function () {
+      initChapterDots();
+      renderProjects();
+      initSkillsSphere();
+      setRagMode('green');
+      goToSlide(0);
+    };
+  </script>
+</body>
+</html>
