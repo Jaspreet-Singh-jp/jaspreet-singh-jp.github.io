@@ -1,2 +1,11 @@
 # jaspreetsingh.github.io
-Here is the portfolio
+# Jaspreet Singh — Portfolio
+
+Live site: https://github.io
+
+Portfolio covering Software Engineering, AI/ML, Computer Vision, SQL systems, and Green-RAG.
+
+## Stack
+- Single-file HTML, CSS, and JavaScript
+- Hosted on GitHub Pages
+
